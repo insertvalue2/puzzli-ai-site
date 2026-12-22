@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <title>시작 가이드 · Puzzli AI</title>
-  <meta name="description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 연결, AI CLI 터미널과 샘플 문서 체험·실전 프롬프트 8선." />
+
+  <title>시작 가이드 — 오프라인 로컬 AI &amp; AI CLI 작업실 · Puzzli AI</title>
+  <meta name="description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 연결, 6단계 기능 둘러보기, 복사해 바로 쓰는 실전 프롬프트 8선과 자주 묻는 질문." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Puzzlix" />
-  <meta property="og:title" content="시작 가이드 · Puzzli AI" />
-  <meta property="og:description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 연결, AI CLI 터미널과 샘플 문서 체험·실전 프롬프트 8선." />
+  <meta property="og:title" content="시작 가이드 — 오프라인 로컬 AI &amp; AI CLI 작업실 · Puzzli AI" />
+  <meta property="og:description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 연결, 6단계 기능 둘러보기, 복사해 바로 쓰는 실전 프롬프트 8선과 자주 묻는 질문." />
   <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,13 +23,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="../css/main.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"
-    }
-  }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +43,7 @@
   <script src="../js/site.js" defer></script>
 </head>
 <body>
-  
+
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="../index.html" id="nav-brand">
@@ -59,11 +52,11 @@
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="../index.html" class="">홈</a>
-        <a href="../features/index.html" class="">기능</a>
+        <a href="../index.html">홈</a>
+        <a href="../features/index.html">기능</a>
         <a href="../guide/index.html" class="active">가이드</a>
-        <a href="../download/index.html" class="">다운로드</a>
-        <a href="../studio/index.html" class="">스튜디오</a>
+        <a href="../download/index.html">다운로드</a>
+        <a href="../studio/index.html">스튜디오</a>
       </nav>
 
       <div class="nav-actions">
@@ -71,9 +64,9 @@
           <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
         </button>
-        <a href="../download/index.html" class="btn btn-primary btn-sm" id="header-download-cta">
+        <a href="../download/index.html" class="ed-btn-primary" id="header-download-cta" style="height:36px; padding:0 14px; font-size:13.5px;">
           <span>다운로드</span>
-          <span class="btn-arrow" aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -82,327 +75,344 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
-      <a href="../index.html" class="">홈</a>
-      <a href="../features/index.html" class="">기능</a>
+      <a href="../index.html">홈</a>
+      <a href="../features/index.html">기능</a>
       <a href="../guide/index.html" class="active">가이드</a>
-      <a href="../download/index.html" class="">다운로드</a>
-      <a href="../studio/index.html" class="">스튜디오</a>
-      <a href="../privacy/index.html" class="">개인정보처리방침</a>
+      <a href="../download/index.html">다운로드</a>
+      <a href="../studio/index.html">스튜디오</a>
+      <a href="../privacy/index.html">개인정보처리방침</a>
     </nav>
   </header>
 
   <main>
-    <section class="container page-hero reveal is-visible">
-  <span class="section-tag">시작 가이드 · v0.7.0</span>
-  <h1>2단계면 바로 시작합니다</h1>
-  <p>PC 사양 자동 감지에 따라 원클릭 로컬 AI(Ollama · Gemma 4)를 연결하거나, AI 없이 폴더·터미널로 바로 시작하세요.</p>
-</section>
+    <!-- ==================== EDITORIAL HERO + QUICK JUMP BAR ==================== -->
+    <section class="ed-hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="ed-hero-head">
+          <p class="ed-eyebrow"><span class="ed-ai-dot" aria-hidden="true"></span>Puzzli AI v0.7.0 · 시작 가이드</p>
+          <h1 class="ed-title">설치부터 첫 실행까지,<br />3분이면 바로 시작합니다</h1>
+          <p class="ed-sub">PC 사양 자동 감지에 따라 로컬 AI(Ollama · Gemma 4)를 원클릭으로 연결하거나, 모델 설치 없이 폴더 관리와 CLI 터미널부터 바로 시작할 수 있습니다.</p>
+        </div>
 
-<section class="section-tight">
-  <div class="container step-stack reveal">
-    <div class="guide-step">
-      <div class="step-badge">01</div>
-      <div>
-        <h3>Puzzli AI 설치 및 PC 사양 자동 진단</h3>
-        <p><a href="../download/index.html" style="color:var(--cobalt-text); font-weight:600;">Windows 설치 파일(.exe)</a>을 실행하면 앱이 내 PC의 RAM과 GPU 사양을 자동으로 확인합니다.</p>
-        <div class="tip-note">첫 실행 시 Windows 보호 창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 선택하세요.</div>
+        <nav class="ft-jump-bar" aria-label="가이드 목차 바로가기">
+          <a href="#quickstart" class="ft-jump-chip"><span>[01]</span>3단계 시작</a>
+          <a href="#spotlight-tour" class="ft-jump-chip"><span>[02]</span>6단계 화면 둘러보기</a>
+          <a href="#prompts" class="ft-jump-chip"><span>[03]</span>실전 프롬프트 8선</a>
+          <a href="#dev-flow" class="ft-jump-chip"><span>[04]</span>개발자 CLI 워크플로</a>
+          <a href="#faq" class="ft-jump-chip"><span>[05]</span>자주 묻는 질문</a>
+        </nav>
       </div>
-    </div>
+    </section>
 
-    <div class="guide-step">
-      <div class="step-badge">02</div>
-      <div>
-        <h3>내 PC에 맞는 로컬 AI 연결 (Ollama · Gemma 4)</h3>
-        <p>
-          <strong>RAM 16GB 이상</strong> PC에서는 앱 안에서 클릭 한 번으로 <strong>Ollama + Gemma 4</strong> 모델을 자동 설치·연결합니다.
-          설치를 미루고 싶거나 저사양 PC라면 온보딩을 건너뛰고 바로 <strong>Code 탭의 폴더 관리·CLI 터미널</strong>부터 시작할 수 있습니다.
-        </p>
-        <div class="tip-note">로컬 AI는 내 PC 내부에서만 실행되므로 사내·개인 문서가 외부로 유출되지 않습니다.</div>
-      </div>
-    </div>
+    <!-- ==================== [01] 3-STEP QUICK START ==================== -->
+    <section class="ed-section" id="quickstart">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[01]</span>
+          <h2 class="ed-aside-title">3단계 시작</h2>
+          <p class="ed-aside-desc">복잡한 런타임 설정 없이 설치 직후 바로 기존 폴더를 열 수 있습니다.</p>
+        </aside>
 
-    <div class="guide-step">
-      <div class="step-badge">03</div>
-      <div>
-        <h3>6단계 둘러보기 (Code→Chat) &amp; 내장 '퍼즐리설명서' 4종 체험</h3>
-        <p>
-          첫 실행 시 <strong>Code 탭(1~4) → Chat 탭(5~6)</strong> 순서로 6단계 스포트라이트 둘러보기가 진행되고, 끝나면 Chat 탭에 안착합니다.
-          기본 내장된 <strong>'퍼즐리설명서' 4종</strong>으로 사내 문서 질문을 먼저 체험한 뒤 일반 로컬 AI 대화·새 대화로 자연스럽게 이어갈 수 있습니다.
-        </p>
-        <div class="tip-note">AI 모델을 아직 설치하지 않았더라도 <strong>Code 탭에서 폴더 등록과 멀티 CLI 터미널</strong>은 바로 시작할 수 있습니다.</div>
-      </div>
-    </div>
-  </div>
-</section>
+        <div class="gd-start-grid">
+          <article class="gd-start-card">
+            <span class="gd-start-num">STEP 01 · INSTALL</span>
+            <h3>설치 및 사양 자동 진단</h3>
+            <p><a href="../download/index.html" style="color:var(--cobalt-text); font-weight:600; text-decoration:underline;">Windows 설치 파일(.exe)</a>을 실행하면 앱이 내 PC의 RAM과 GPU 사양을 자동으로 확인합니다.</p>
+            <div class="gd-start-note">Windows 보호 창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 누르세요.</div>
+          </article>
 
-<section class="section" id="spotlight-tour" style="padding-bottom:16px;">
-  <div class="container reveal">
-    <div class="section-head" style="margin-bottom:24px;">
-      <span class="section-tag">실제 앱 6단계 기능 둘러보기</span>
-      <h2 class="section-title">Code 탭부터 Chat 탭까지, 1분이면 구조를 익힙니다</h2>
-      <p class="section-sub">설치 직후 자동으로 열리는 6단계 스포트라이트 화면입니다. 각 카드를 클릭하면 원본 크기로 볼 수 있습니다.</p>
-    </div>
+          <article class="gd-start-card">
+            <span class="gd-start-num">STEP 02 · LOCAL AI</span>
+            <h3>로컬 AI 원클릭 연결</h3>
+            <p><strong>RAM 16GB 이상</strong> PC는 클릭 한 번으로 Ollama + Gemma 4를 자동 설치·연결합니다. 원할 때 클라우드 모델로 전환하거나, 설치를 건너뛸 수도 있습니다.</p>
+            <div class="gd-start-note">로컬 AI는 <strong>내 PC 내부 전용</strong>으로 동작하며 사내 문서는 외부로 나가지 않습니다.</div>
+          </article>
 
-    <div class="tour-grid">
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-1.webp" data-lightbox-caption="1 / 6 · Code 탭: 작업 폴더 한곳에 모으기">
-          <img src="../assets/screens/tour-1.webp" alt="6단계 기능 둘러보기 1단계 Code 탭 프로젝트 관리" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 1 / 6 · CODE</span>
-          <h3>작업 폴더 한곳에 모으기</h3>
-          <p>여러 개발·업무 폴더를 프로젝트 단위로 등록하고 현재 진행 상황을 한눈에 정리합니다.</p>
-        </div>
-      </article>
-
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-2.webp" data-lightbox-caption="2 / 6 · Code 탭: 4종 CLI 터미널 한 창 실행">
-          <img src="../assets/screens/tour-2.webp" alt="6단계 기능 둘러보기 2단계 멀티 CLI 터미널" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 2 / 6 · CODE</span>
-          <h3>멀티 CLI 터미널 바로 열기</h3>
-          <p>PowerShell·Claude Code·Codex·Antigravity 터미널을 프로젝트 폴더에 맞춰 한 창에서 실행합니다.</p>
-        </div>
-      </article>
-
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-3.webp" data-lightbox-caption="3 / 6 · Code 탭: 브리핑 보드와 내가 직접 기록해 두기">
-          <img src="../assets/screens/tour-3.webp" alt="6단계 기능 둘러보기 3단계 브리핑 보드" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 3 / 6 · CODE</span>
-          <h3>브리핑 보드 &amp; 직접 기록</h3>
-          <p>변경 감지된 폴더를 필요할 때 브리핑하고, 직접 적은 메모를 작업 지시서에 바로 반영합니다.</p>
-        </div>
-      </article>
-
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-4.webp" data-lightbox-caption="4 / 6 · Code 탭: AI 스킬 · 규칙 닥터">
-          <img src="../assets/screens/tour-4.webp" alt="6단계 기능 둘러보기 4단계 스킬 닥터" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 4 / 6 · CODE</span>
-          <h3>AI 스킬 · 규칙 닥터</h3>
-          <p>CLAUDE.md·AGENTS.md·GEMINI.md의 중복·충돌·비대화를 읽기 전용으로 진단합니다.</p>
-        </div>
-      </article>
-
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-5.webp" data-lightbox-caption="5 / 6 · Chat 탭: 내 PC 전용 사내·개인 문서 채팅">
-          <img src="../assets/screens/tour-5.webp" alt="6단계 기능 둘러보기 5단계 Chat 탭 사내 문서 채팅" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 5 / 6 · CHAT</span>
-          <h3>내 PC 사내·개인 문서 채팅</h3>
-          <p>기본 내장된 '퍼즐리설명서' 4종과 내 오피스 문서를 외부 유출 없이 로컬에서만 검색합니다.</p>
-        </div>
-      </article>
-
-      <article class="tour-card">
-        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-6.webp" data-lightbox-caption="6 / 6 · Chat 탭: 로컬 AI 대화 및 새 대화 시작">
-          <img src="../assets/screens/tour-6.webp" alt="6단계 기능 둘러보기 6단계 Chat 탭 AI 전환과 새 대화" loading="lazy" />
-        </div>
-        <div class="tour-body">
-          <span class="tour-step-tag">STEP 6 / 6 · CHAT</span>
-          <h3>로컬 AI 채팅 · 새 대화 시작</h3>
-          <p>둘러보기를 마치면 Chat 탭에 안착해 사내 문서 체험 → 일반 AI 대화로 바로 이어집니다.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="video-guide" style="padding-bottom:16px;">
-  <div class="container reveal">
-    <div class="section-head" style="margin-bottom:24px;">
-      <span class="section-tag">빠른 시작 흐름</span>
-      <h2 class="section-title">로컬 AI 설치부터 CLI 터미널 작업까지 3가지 시작 경로</h2>
-      <p class="section-sub">내 컴퓨터 환경과 작업 목적에 맞춰 원하는 흐름부터 가볍게 시작할 수 있습니다.</p>
-    </div>
-
-    <div class="card" style="padding:26px;">
-      <div class="dev-flow-strip" style="grid-template-columns:repeat(3, minmax(0, 1fr)); margin-bottom:18px;">
-        <div class="dev-flow-step">
-          <span class="dev-flow-num">경로 1 · 로컬 AI</span>
-          <strong>Ollama · Gemma 4 원클릭</strong>
-          <span>RAM 16GB+ 권장 · 100% 오프라인 · 사내 문서 RAG 및 이미지 분석 지원</span>
-        </div>
-        <div class="dev-flow-step">
-          <span class="dev-flow-num">경로 2 · AI CLI 터미널</span>
-          <strong>Claude Code · Codex 통합</strong>
-          <span>내장 터미널 분할·프리셋으로 평소 쓰던 CLI와 PowerShell 그대로 실행</span>
-        </div>
-        <div class="dev-flow-step">
-          <span class="dev-flow-num">경로 3 · AI 없이 시작</span>
-          <strong>폴더 · 브리핑 보드</strong>
-          <span>내장 퍼즐리설명서 4종 체험 · 폴더별 현황 파악 · 작업 지시서 복사</span>
+          <article class="gd-start-card">
+            <span class="gd-start-num">STEP 03 · FIRST RUN</span>
+            <h3>퍼즐리설명서 &amp; 폴더 연결</h3>
+            <p>첫 실행 시 Code→Chat 6단계 안내를 거쳐 Chat 탭에 안착합니다. 내장된 <strong>'퍼즐리설명서' 4종</strong>으로 문서 질문을 체험하거나 Code 탭에서 폴더·CLI를 바로 여세요.</p>
+            <div class="gd-start-note">AI 모델을 설치하지 않아도 <strong>폴더 관리 · 브리핑 · CLI 터미널</strong>은 즉시 동작합니다.</div>
+          </article>
         </div>
       </div>
+    </section>
 
-      <div class="tip-note" style="margin-top:0;">
-        <strong>로컬 모델 설치가 아직 부담스러우신가요?</strong> · 온보딩을 건너뛰어도 <strong>Code 탭</strong>에서 프로젝트 폴더 등록, 브리핑 보드, Claude Code·Codex·PowerShell 터미널을 바로 사용하실 수 있습니다.
+    <!-- ==================== [02] INTERACTIVE 6-STEP SPOTLIGHT TOUR ==================== -->
+    <section class="ed-section" id="spotlight-tour">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[02]</span>
+          <h2 class="ed-aside-title">6단계 화면 둘러보기</h2>
+          <p class="ed-aside-desc">설치 직후 자동으로 열리는 Code(1~4) → Chat(5~6) 안내 화면을 크게 확인하세요.</p>
+        </aside>
+
+        <div class="ed-viewer" data-screen-showcase>
+          <div class="ed-viewer-bar">
+            <div class="ed-viewer-tabs" role="tablist" aria-label="6단계 둘러보기 단계 선택">
+              <button type="button" class="ed-tab-btn active" role="tab" aria-selected="true" data-screen-tab="t1" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[01]</span>폴더 모으기</button>
+              <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="t2" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[02]</span>CLI 터미널</button>
+              <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="t3" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[03]</span>브리핑 보드</button>
+              <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="t4" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[04]</span>스킬 닥터</button>
+              <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="t5" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[05]</span>문서 채팅</button>
+              <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="t6" style="padding:6px 9px; font-size:12.5px;"><span class="ed-tab-idx">[06]</span>새 대화</button>
+            </div>
+            <span class="ed-viewer-hint">클릭 확대</span>
+          </div>
+
+          <div class="ed-viewer-stage">
+            <div class="ed-screen-panel active" data-screen-panel="t1">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-1.webp" data-lightbox-caption="STEP 1 / 6 · Code 탭: 작업 폴더 한곳에 모으기">
+                <img src="../assets/screens/tour-1.webp" alt="6단계 둘러보기 1단계 Code 탭 프로젝트 폴더 등록 화면" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 1 · 작업 폴더 한곳에 모으기</strong> — 여러 개발·업무 폴더를 프로젝트 단위로 등록하고 변경 상태를 한눈에 확인합니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CODE TAB</span>
+              </div>
+            </div>
+
+            <div class="ed-screen-panel" data-screen-panel="t2">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-2.webp" data-lightbox-caption="STEP 2 / 6 · Code 탭: 4종 CLI 터미널 한 창 실행">
+                <img src="../assets/screens/tour-2.webp" alt="6단계 둘러보기 2단계 멀티 CLI 터미널 화면" loading="lazy" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 2 · 멀티 CLI 터미널 바로 열기</strong> — PowerShell·Claude Code·Codex·Antigravity를 프로젝트 폴더에 맞춰 한 창에서 실행합니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CODE TAB</span>
+              </div>
+            </div>
+
+            <div class="ed-screen-panel" data-screen-panel="t3">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-3.webp" data-lightbox-caption="STEP 3 / 6 · Code 탭: 브리핑 보드와 내가 직접 기록해 두기">
+                <img src="../assets/screens/tour-3.webp" alt="6단계 둘러보기 3단계 브리핑 보드 화면" loading="lazy" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 3 · 브리핑 보드 &amp; 직접 기록</strong> — 변경 감지된 폴더를 필요할 때 브리핑하고, 직접 적은 메모를 작업 지시서에 바로 반영합니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CODE TAB</span>
+              </div>
+            </div>
+
+            <div class="ed-screen-panel" data-screen-panel="t4">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-4.webp" data-lightbox-caption="STEP 4 / 6 · Code 탭: AI 스킬 · 규칙 닥터">
+                <img src="../assets/screens/tour-4.webp" alt="6단계 둘러보기 4단계 스킬 닥터 화면" loading="lazy" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 4 · AI 스킬 · 규칙 닥터</strong> — CLAUDE.md·AGENTS.md·GEMINI.md의 토큰 비대화와 중복·충돌을 읽기 전용으로 진단합니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CODE TAB</span>
+              </div>
+            </div>
+
+            <div class="ed-screen-panel" data-screen-panel="t5">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-5.webp" data-lightbox-caption="STEP 5 / 6 · Chat 탭: 내 PC 전용 사내·개인 문서 채팅">
+                <img src="../assets/screens/tour-5.webp" alt="6단계 둘러보기 5단계 Chat 탭 사내 문서 채팅 화면" loading="lazy" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 5 · 내 PC 사내·개인 문서 채팅</strong> — 기본 내장된 '퍼즐리설명서' 4종과 내 오피스 문서를 외부 유출 없이 로컬에서만 검색합니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CHAT TAB</span>
+              </div>
+            </div>
+
+            <div class="ed-screen-panel" data-screen-panel="t6">
+              <div class="ed-screen-frame" data-lightbox-src="../assets/screens/tour-6.webp" data-lightbox-caption="STEP 6 / 6 · Chat 탭: 로컬 AI 대화 및 새 대화 시작">
+                <img src="../assets/screens/tour-6.webp" alt="6단계 둘러보기 6단계 Chat 탭 로컬 AI 새 대화 화면" loading="lazy" />
+              </div>
+              <div class="ed-screen-caption">
+                <span><strong>STEP 6 · 로컬 AI 채팅 · 새 대화 시작</strong> — 둘러보기를 마치면 Chat 탭에 안착해 사내 문서 체험 → 일반 로컬 AI 대화로 바로 이어집니다.</span>
+                <span class="mono" style="font-size:12px; color:var(--accent);">CHAT TAB</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section">
-  <div class="container reveal">
-    <div class="section-head" style="margin-bottom:22px;">
-      <span class="section-tag">실전 프롬프트</span>
-      <h2 class="section-title">복사해서 바로 쓰는 8가지 예시</h2>
-      <p class="section-sub">내 용도에 맞는 탭을 선택해 그대로 복사해서 붙여넣어 보세요.</p>
-    </div>
+    <!-- ==================== [03] COPYABLE PROMPT RECIPES (8) ==================== -->
+    <section class="ed-section" id="prompts">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[03]</span>
+          <h2 class="ed-aside-title">실전 프롬프트 8선</h2>
+          <p class="ed-aside-desc">용도별 탭을 골라 복사한 뒤 Puzzli 채팅창에 바로 붙여넣어 보세요.</p>
+        </aside>
 
-    <div class="os-tabs" data-recipe-filter role="tablist" aria-label="프롬프트 유형 선택" style="margin-bottom:20px;">
-      <button type="button" class="os-tab active" data-filter="all">전체 (8)</button>
-      <button type="button" class="os-tab" data-filter="office">문서 · 일반 업무 (4)</button>
-      <button type="button" class="os-tab" data-filter="dev">개발자 · CLI · 스킬 (4)</button>
-    </div>
+        <div>
+          <div class="gd-filter-bar" data-recipe-filter role="tablist" aria-label="프롬프트 유형 선택">
+            <button type="button" class="gd-filter-btn active" data-filter="all">전체 (8)</button>
+            <button type="button" class="gd-filter-btn" data-filter="office">문서 · 일반 업무 (4)</button>
+            <button type="button" class="gd-filter-btn" data-filter="dev">개발자 · CLI · 스킬 (4)</button>
+          </div>
 
-    <div class="grid-2" data-recipe-grid>
-      <article class="card" data-recipe-cat="office">
-        <span class="recipe-kind">로컬 RAG · 보고</span>
-        <h3>주간·월간 오피스 문서 취합</h3>
-        <div class="recipe-prompt" id="recipe-1">연결된 폴더의 한글(.hwpx)·엑셀(.xlsx)·PPT(.pptx) 보고서를 합쳐 핵심 성과, 부서별 비교표, 지연 이슈, 차주 일정을 임원 보고용으로 정리해 줘. 출처 파일명과 위치를 표시해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-1">복사</button></div>
-      </article>
+          <div class="gd-recipe-grid" data-recipe-grid>
+            <article class="gd-recipe-card" data-recipe-cat="office">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">LOCAL RAG · 보고</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-1">복사</button>
+              </div>
+              <h3>주간·월간 오피스 문서 취합</h3>
+              <div class="gd-prompt-box" id="recipe-1">연결된 폴더의 한글(.hwpx)·엑셀(.xlsx)·PPT(.pptx) 보고서를 합쳐 핵심 성과, 부서별 비교표, 지연 이슈, 차주 일정을 임원 보고용으로 정리해 줘. 출처 파일명과 위치를 표시해 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="office">
-        <span class="recipe-kind">로컬 RAG · 사내 규정</span>
-        <h3>사내 규정·계약서 핵심 추출</h3>
-        <div class="recipe-prompt" id="recipe-2">이 폴더의 사내 규정·공고·계약 문서에서 필수 제출 서류, 마감일, 주의 조항을 체크리스트 표로 뽑고 원문 근거를 달아 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-2">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="office">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">LOCAL RAG · 사내 규정</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-2">복사</button>
+              </div>
+              <h3>사내 규정·계약서 핵심 추출</h3>
+              <div class="gd-prompt-box" id="recipe-2">이 폴더의 사내 규정·공고·계약 문서에서 필수 제출 서류, 마감일, 주의 조항을 체크리스트 표로 뽑고 원문 근거를 달아 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="office">
-        <span class="recipe-kind">로컬 RAG · 검수</span>
-        <h3>수치·날짜 교차 검수</h3>
-        <div class="recipe-prompt" id="recipe-3">이 폴더 문서 간 수치·날짜·용어 충돌과 누락 항목을 [파일명:L번호] 근거와 함께 검수표로 정리해 줘. 원본은 수정하지 마.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-3">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="office">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">LOCAL RAG · 검수</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-3">복사</button>
+              </div>
+              <h3>수치·날짜 교차 검수</h3>
+              <div class="gd-prompt-box" id="recipe-3">이 폴더 문서 간 수치·날짜·용어 충돌과 누락 항목을 [파일명:L번호] 근거와 함께 검수표로 정리해 줘. 원본은 수정하지 마.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="office">
-        <span class="recipe-kind">로컬 멀티모달 · 커뮤니케이션</span>
-        <h3>스크린샷·자료 기반 공지 초안</h3>
-        <div class="recipe-prompt" id="recipe-4">첨부한 화면 캡처와 폴더 자료를 바탕으로 핵심 일정·준비 사항·문의처를 담은 정중한 사내 공지문과 회신 메일 초안을 작성해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-4">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="office">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">LOCAL VISION · 공지</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-4">복사</button>
+              </div>
+              <h3>스크린샷·자료 기반 공지 초안</h3>
+              <div class="gd-prompt-box" id="recipe-4">첨부한 화면 캡처와 폴더 자료를 바탕으로 핵심 일정·준비 사항·문의처를 담은 정중한 사내 공지문과 회신 메일 초안을 작성해 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="dev">
-        <span class="recipe-kind">개발자 · 브리핑 · 지시서</span>
-        <h3>CLI 에이전트용 작업 지시서 작성</h3>
-        <div class="recipe-prompt" id="recipe-5">현재 프로젝트의 최근 변경 내역과 남은 일(SESSION_HANDOFF.md)을 바탕으로 Claude Code·Codex 터미널에 바로 전달할 작업 지시서를 작성해 줘. 목적, 수정 대상 파일, 금지 규칙, 검증 명령을 포함해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-5">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="dev">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">DEV · 브리핑 · 지시서</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-5">복사</button>
+              </div>
+              <h3>CLI 에이전트용 작업 지시서 작성</h3>
+              <div class="gd-prompt-box" id="recipe-5">현재 프로젝트의 최근 변경 내역과 남은 일(SESSION_HANDOFF.md)을 바탕으로 Claude Code·Codex 터미널에 바로 전달할 작업 지시서를 작성해 줘. 목적, 수정 대상 파일, 금지 규칙, 검증 명령을 포함해 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="dev">
-        <span class="recipe-kind">개발자 · 보안·성능</span>
-        <h3>보안·성능 정밀 리뷰 Diff</h3>
-        <div class="recipe-prompt" id="recipe-6">선택한 파일에서 인증·권한 우회, 경로 탈출, 민감정보 로깅, N+1 쿼리·블로킹 I/O·중복 파싱 병목, 취소 토큰(Cancellation) 누락을 점검해 줘. 각 이슈를 심각도(P0~P2)로 분류하고 재현 조건과 최소 변경 Unified Diff 패치를 제시해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-6">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="dev">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">DEV · 보안 · 성능</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-6">복사</button>
+              </div>
+              <h3>보안·성능 정밀 리뷰 Diff</h3>
+              <div class="gd-prompt-box" id="recipe-6">선택한 파일에서 인증·권한 우회, 경로 탈출, 민감정보 로깅, N+1 쿼리·블로킹 I/O·중복 파싱 병목, 취소 토큰(Cancellation) 누락을 점검해 줘. 각 이슈를 심각도(P0~P2)로 분류하고 재현 조건과 최소 변경 Unified Diff 패치를 제시해 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="dev">
-        <span class="recipe-kind">개발자 · 스킬 닥터</span>
-        <h3>스킬·규칙 파일(CLAUDE.md · SKILL.md) 정비</h3>
-        <div class="recipe-prompt" id="recipe-7">이 프로젝트의 CLAUDE.md, AGENTS.md, SKILL.md 파일에서 중복되거나 서로 충돌하는 지시, 토큰을 과도하게 차지하는 장황한 규칙을 찾아내고 간결한 표준 초안으로 정리해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-7">복사</button></div>
-      </article>
+            <article class="gd-recipe-card" data-recipe-cat="dev">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">DEV · 스킬 닥터</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-7">복사</button>
+              </div>
+              <h3>스킬·규칙 파일(CLAUDE.md · SKILL.md) 정비</h3>
+              <div class="gd-prompt-box" id="recipe-7">이 프로젝트의 CLAUDE.md, AGENTS.md, SKILL.md 파일에서 중복되거나 서로 충돌하는 지시, 토큰을 과도하게 차지하는 장황한 규칙을 찾아내고 간결한 표준 초안으로 정리해 줘.</div>
+            </article>
 
-      <article class="card" data-recipe-cat="dev">
-        <span class="recipe-kind">개발자 · 에이전트 하네스</span>
-        <h3>AI 에이전트 회귀 평가셋 구축</h3>
-        <div class="recipe-prompt" id="recipe-8">이 프로젝트의 핵심 기능을 자동 검증할 에이전트 하네스를 설계해 줘. TASK.md(절대 불변식·성공 기준), cases.json(정상·경계·오분류 방지 테스트 케이스), 오프라인 모의(Mock) 회귀 테스트 항목을 정리해 줘.</div>
-        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-8">복사</button></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0;">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="section-tag">개발자 워크플로우</span>
-      <h2 class="section-title">CLI 멀티 터미널 · 브리핑 보드 · 스킬 닥터 연결</h2>
-      <p class="section-sub">코딩 CLI(Claude Code · Codex · Antigravity)를 쓰시는 개발자라면, Puzzli AI를 여러 프로젝트를 한눈에 지휘하는 데스크톱 관제실로 활용해 보세요.</p>
-    </div>
-
-    <div class="dev-flow-strip">
-      <div class="dev-flow-step">
-        <span class="dev-flow-num">STEP 01</span>
-        <strong>프로젝트 등록 · CLI 실행</strong>
-        <span>Code 탭에서 프로젝트별 <code>Claude</code>·<code>Codex</code>·<code>Antigravity</code>·<code>PowerShell</code> 즉시 실행</span>
+            <article class="gd-recipe-card" data-recipe-cat="dev">
+              <div class="gd-recipe-top">
+                <span class="gd-recipe-tag">DEV · 에이전트 하네스</span>
+                <button type="button" class="gd-copy-btn" data-copy-target="recipe-8">복사</button>
+              </div>
+              <h3>AI 에이전트 회귀 평가셋 구축</h3>
+              <div class="gd-prompt-box" id="recipe-8">이 프로젝트의 핵심 기능을 자동 검증할 에이전트 하네스를 설계해 줘. TASK.md(절대 불변식·성공 기준), cases.json(정상·경계·오분류 방지 테스트 케이스), 오프라인 모의(Mock) 회귀 테스트 항목을 정리해 줘.</div>
+            </article>
+          </div>
+        </div>
       </div>
-      <div class="dev-flow-step">
-        <span class="dev-flow-num">STEP 02</span>
-        <strong>입력 대기 감지 · 복원</strong>
-        <span><code>작업 중 / 대기</code> 배지로 확인 필요한 터미널만 즉시 점프</span>
-      </div>
-      <div class="dev-flow-step">
-        <span class="dev-flow-num">STEP 03</span>
-        <strong>브리핑 · 작업 지시서 복사</strong>
-        <span>변경 감지 수동 브리핑 + 직접 기록 3컬럼 → 원클릭 지시서 복사</span>
-      </div>
-      <div class="dev-flow-step">
-        <span class="dev-flow-num">STEP 04</span>
-        <strong>스킬 · 규칙 닥터 진단</strong>
-        <span><code>CLAUDE.md</code>·<code>AGENTS.md</code> 비대화·충돌 자동 검수</span>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section" style="padding-top:0;">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="section-tag">자주 묻는 질문</span>
-      <h2 class="section-title">궁금한 점만 모았습니다</h2>
-    </div>
+    <!-- ==================== [04] DEVELOPER CLI WORKFLOW ==================== -->
+    <section class="ed-section" id="dev-flow">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[04]</span>
+          <h2 class="ed-aside-title">개발자 CLI 워크플로</h2>
+          <p class="ed-aside-desc">원래 쓰던 Claude Code · Codex · Antigravity를 한 창에서 지휘하는 4단계 흐름입니다.</p>
+        </aside>
 
-    <div class="faq-list">
-      <details class="faq-item" open>
-        <summary>AI 모델을 설치하지 않고 폴더 관리나 터미널만 먼저 쓸 수 있나요?</summary>
-        <p>네. 온보딩을 건너뛰거나 나중에 연결해도 Code 탭에서 작업 폴더 등록, PowerShell·Claude Code·Codex·Antigravity 멀티 터미널, 직접 기록 메모와 <code>.md</code> 편집 기능을 바로 사용할 수 있습니다.</p>
-      </details>
-      <details class="faq-item">
-        <summary>내 PC 사양이 낮아도 사용할 수 있나요?</summary>
-        <p>네. RAM 16GB 이상 PC에서는 로컬 AI(Gemma 4)를 원클릭으로 추천하며, RAM 16GB 미만 저사양 PC에서도 로컬 모델 설치를 건너뛰고 폴더 관리·브리핑 보드·내장 CLI 터미널(PowerShell·Claude Code·Codex)을 가볍게 사용할 수 있습니다.</p>
-      </details>
-      <details class="faq-item">
-        <summary>사내 문서를 연결하면 외부 서버로 전송되나요?</summary>
-        <p>아니요. 오피스 5종(<code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>) 사내·개인 문서 검색(RAG)은 로컬 AI 전용으로만 작동하며, 클라우드 모드에서는 외부 전송이 원천 차단됩니다.</p>
-      </details>
-      <details class="faq-item">
-        <summary>이미지나 스크린샷도 분석할 수 있나요?</summary>
-        <p>네. 로컬 AI(Gemma 4 비전 모델) 연결 시 채팅창에 이미지를 첨부하거나 붙여넣어 바로 분석할 수 있습니다.</p>
-      </details>
-      <details class="faq-item">
-        <summary>원본 파일이나 코드가 마음대로 수정되나요?</summary>
-        <p>아니요. 문서 분석과 스킬 닥터 진단은 철저히 읽기 전용이며, 사용자가 브리핑 보드의 <code>.md</code> 편집기에서 직접 저장하거나 CLI 터미널에서 명시적으로 실행한 작업만 반영됩니다.</p>
-      </details>
-    </div>
-  </div>
-</section>
+        <div class="gd-flow-grid">
+          <div class="gd-flow-cell">
+            <span class="gd-flow-num">STEP 01</span>
+            <strong>프로젝트 등록 · CLI 실행</strong>
+            <span>Code 탭에서 프로젝트별 Claude Code · Codex · Antigravity · PowerShell을 독립 PTY로 즉시 실행합니다.</span>
+          </div>
+          <div class="gd-flow-cell">
+            <span class="gd-flow-num">STEP 02</span>
+            <strong>입력 대기 감지 · 점프</strong>
+            <span>작업 중 / 입력 대기('내 차례') 배지로 내 판단이 필요한 터미널만 골라 바로 이동합니다.</span>
+          </div>
+          <div class="gd-flow-cell">
+            <span class="gd-flow-num">STEP 03</span>
+            <strong>3줄 브리핑 · 지시서 복사</strong>
+            <span>변경 감지 수동 브리핑 + 직접 기록 3컬럼 메모를 묶어 원클릭으로 다음 AI에 인계합니다.</span>
+          </div>
+          <div class="gd-flow-cell">
+            <span class="gd-flow-num">STEP 04</span>
+            <strong>스킬 · 규칙 닥터 진단</strong>
+            <span>CLAUDE.md·AGENTS.md의 토큰 비대화와 중복·충돌 규칙을 읽기 전용으로 점검·보관합니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="section-tight">
-  <div class="container reveal">
-    <div class="cta-banner">
-      <div>
-        <h2>준비가 끝났습니다, 지금 바로 시작해 보세요</h2>
-        <p>로컬 AI(Gemma 4)와 AI CLI 터미널을 한 앱에서 — 내 PC AI 작업실을 열어보세요.</p>
+    <!-- ==================== [05] FAQ ==================== -->
+    <section class="ed-section" id="faq">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[05]</span>
+          <h2 class="ed-aside-title">자주 묻는 질문</h2>
+          <p class="ed-aside-desc">설치, 오프라인 실행, 사양, 파일 안전에 대해 자주 묻는 질문입니다.</p>
+        </aside>
+
+        <div class="gd-faq-list">
+          <details class="gd-faq-item" open>
+            <summary>인터넷이 차단된 오프라인·폐쇄망 환경에서도 쓸 수 있나요?</summary>
+            <p>네. 사전에 로컬 런타임(Ollama)과 Gemma 4 모델이 준비된 PC라면 오프라인 모드에서 외부 네트워크 경로를 차단하고 채팅, 오피스 5종 문서 검색, 코드 구조 분석을 외부 연결 없이 수행할 수 있습니다.</p>
+          </details>
+          <details class="gd-faq-item">
+            <summary>AI 모델을 설치하지 않고 폴더 관리나 터미널만 먼저 쓸 수 있나요?</summary>
+            <p>네. 온보딩을 건너뛰거나 나중에 연결해도 Code 탭에서 작업 폴더 등록, PowerShell·Claude Code·Codex·Antigravity 멀티 터미널, 직접 기록 메모와 <code>.md</code> 편집 기능을 바로 사용할 수 있습니다.</p>
+          </details>
+          <details class="gd-faq-item">
+            <summary>내 PC 사양이 낮아도 사용할 수 있나요?</summary>
+            <p>네. RAM 16GB 이상 PC에서는 로컬 AI(Gemma 4)를 원클릭으로 추천하며, RAM 16GB 미만 PC에서도 로컬 모델 설치를 건너뛰고 폴더 관리·브리핑 보드·내장 CLI 터미널을 가볍게 사용하거나 필요 시 클라우드 모델로 전환할 수 있습니다.</p>
+          </details>
+          <details class="gd-faq-item">
+            <summary>사내 문서를 연결하면 외부 서버로 전송되나요?</summary>
+            <p>아니요. 오피스 5종(<code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>) 사내·개인 문서 검색(RAG)은 로컬 AI 전용 격리 경로에서만 작동하며, 개발사 중계 서버를 거치지 않습니다.</p>
+          </details>
+          <details class="gd-faq-item">
+            <summary>이미지나 스크린샷도 분석할 수 있나요?</summary>
+            <p>네. 로컬 AI(Gemma 4 비전 모델) 연결 시 채팅창에 이미지를 첨부하거나 <code>Ctrl+V</code>로 붙여넣어 바로 분석할 수 있습니다.</p>
+          </details>
+          <details class="gd-faq-item">
+            <summary>원본 파일이나 코드가 마음대로 수정되나요?</summary>
+            <p>아니요. 문서 분석과 스킬 닥터 진단은 철저히 읽기 전용이며, 사용자가 브리핑 보드의 <code>.md</code> 편집기에서 직접 저장하거나 CLI 터미널에서 명시적으로 실행한 작업만 반영됩니다.</p>
+          </details>
+        </div>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="../download/index.html" class="btn btn-primary btn-lg">
-          <span>다음 · Windows 다운로드</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="../features/index.html" class="btn btn-glass btn-lg">← 기능 다시 보기</a>
+    </section>
+
+    <!-- ==================== QUIET CRAFT CLOSING CTA ==================== -->
+    <section class="ed-section" style="padding-top:44px; padding-bottom:84px; border-top:none;">
+      <div class="container reveal">
+        <div class="ed-cta">
+          <div class="ed-cta-left">
+            <img class="ed-cta-mascot" src="../assets/puzzli-thinking.png" alt="분석 퍼즐리" />
+            <div>
+              <h2>준비가 끝났습니다, 지금 바로 설치해 보세요</h2>
+              <p>내 PC 안에 설치하는 오프라인 로컬 AI와 Claude Code·Codex 멀티 터미널 작업실.</p>
+            </div>
+          </div>
+          <div class="ed-actions">
+            <a href="../download/index.html" class="ed-btn-primary">
+              <span>Windows 다운로드</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="../features/index.html" class="ed-btn-ghost">
+              <span>기능 자세히 보기</span>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -424,6 +434,5 @@
     </div>
   </footer>
 
-  
 </body>
 </html>

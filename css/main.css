@@ -3422,6 +3422,276 @@ html[data-theme="dark"] .ed-inline-sticker {
   }
 }
 
+/* ============================================================================
+   GUIDE PAGE — QUIET CRAFT STEPS, INTERACTIVE TOUR, PROMPTS & FAQ (.gd-*)
+   ============================================================================ */
+.gd-start-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gd-start-card {
+  background: var(--surface);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gd-start-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gd-start-card h3 {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.gd-start-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.gd-start-note {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.gd-start-note strong {
+  color: var(--ink);
+}
+
+/* Filter Bar & Swiss-Grid Prompt Recipes */
+.gd-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.gd-filter-btn {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.gd-filter-btn:hover {
+  color: var(--ink);
+  background: var(--bg-subtle);
+}
+
+.gd-filter-btn.active {
+  background: var(--btn-pri-bg);
+  color: var(--btn-pri-fg);
+  border-color: var(--btn-pri-bg);
+  font-weight: 600;
+}
+
+.gd-recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gd-recipe-card {
+  background: var(--surface);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gd-recipe-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gd-recipe-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.gd-recipe-card h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gd-prompt-box {
+  margin-top: 2px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+.gd-copy-btn {
+  padding: 4px 11px;
+  border-radius: 5px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.gd-copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Dev Workflow 4-Step Hairline Row */
+.gd-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.gd-flow-cell {
+  background: var(--surface);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gd-flow-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gd-flow-cell strong {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.gd-flow-cell span {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+/* Clean Hairline FAQ Accordion */
+.gd-faq-list {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.gd-faq-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.gd-faq-item:last-child {
+  border-bottom: none;
+}
+
+.gd-faq-item summary {
+  list-style: none;
+  padding: 18px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: background-color 0.16s ease;
+}
+
+.gd-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.gd-faq-item summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.gd-faq-item[open] summary::after {
+  content: "−";
+}
+
+.gd-faq-item summary:hover {
+  background: var(--bg-subtle);
+}
+
+.gd-faq-item p {
+  margin: 0;
+  padding: 0 22px 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+@media (max-width: 960px) {
+  .gd-start-grid,
+  .gd-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .gd-start-grid,
+  .gd-recipe-grid,
+  .gd-flow-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 900px) {
   .ed-live-bg { display: none; }
   .ed-live-overlay {
@@ -3434,6 +3704,472 @@ html[data-theme="dark"] .ed-inline-sticker {
   .ed-viz-term-pane + .ed-viz-term-pane {
     border-left: none;
     border-top: 1px solid rgba(255, 248, 242, 0.09);
+  }
+}
+
+/* ============================================================================
+   DOWNLOAD & STUDIO PAGES — QUIET CRAFT EDITORIAL COMPONENTS (.dl-*, .st-*)
+   ============================================================================ */
+.dl-box {
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.dl-os-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-subtle);
+}
+
+.dl-os-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dl-os-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.dl-os-tab:hover {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+.dl-os-tab.active {
+  color: var(--ink);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  font-weight: 600;
+}
+
+.dl-os-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.dl-panel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 216px;
+}
+
+.dl-panel-main {
+  padding: 28px;
+}
+
+.dl-panel-side {
+  padding: 28px 22px;
+  border-left: 1px solid var(--line);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.dl-app-icon {
+  width: 108px;
+  height: 108px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+
+.dl-side-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.dl-side-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cobalt-text);
+  text-decoration: none;
+}
+
+.dl-side-link:hover {
+  text-decoration: underline;
+}
+
+.dl-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.dl-panel-title {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.2vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.dl-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.dl-disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.dl-notes {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dl-note {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-subtle);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+.dl-note strong {
+  color: var(--ink);
+}
+
+.dl-note code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.dl-spec-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.dl-spec-cell {
+  background: var(--surface);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.dl-spec-cell strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 3px;
+}
+
+.dl-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.dl-scope-card {
+  background: var(--surface);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dl-scope-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.dl-scope-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dl-scope-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.dl-scope-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.dl-scope-list li strong {
+  color: var(--ink);
+}
+
+.dl-scope-list code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.dl-release-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.dl-release-bar h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.dl-release-bar p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Studio Page Components (.st-*) */
+.st-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.st-product-card {
+  background: var(--surface);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.st-product-visual {
+  height: 104px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+
+.st-product-visual img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.st-product-status {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.st-product-status.live {
+  color: var(--accent);
+}
+
+.st-product-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.st-product-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.st-product-link {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--cobalt-text);
+  text-decoration: none;
+}
+
+.st-product-link:hover {
+  text-decoration: underline;
+}
+
+.st-mascot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.st-mascot-tile {
+  background: var(--surface);
+  padding: 20px 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.st-mascot-tile img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.st-mascot-tile span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.st-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.st-meta-cell {
+  background: var(--surface);
+  padding: 18px 22px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.st-meta-cell.span-2 {
+  grid-column: 1 / -1;
+}
+
+.st-meta-cell strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.st-meta-cell a {
+  color: var(--cobalt-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.st-meta-cell a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .dl-panel-grid {
+    grid-template-columns: 1fr;
+  }
+  .dl-panel-side {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    flex-direction: row;
+    text-align: left;
+    justify-content: flex-start;
+  }
+  .dl-side-links {
+    border-top: none;
+    padding-top: 0;
+  }
+  .st-product-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-mascot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .dl-spec-grid,
+  .dl-scope-grid,
+  .st-meta-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-mascot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

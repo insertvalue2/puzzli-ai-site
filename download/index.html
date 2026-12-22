@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <title>다운로드 & 시스템 사양 · Puzzli AI</title>
-  <meta name="description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4) 및 업데이트 내역을 확인하세요." />
+
+  <title>다운로드 &amp; 시스템 사양 · Puzzli AI</title>
+  <meta name="description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4), 지원 범위 및 업데이트 내역을 확인하세요." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Puzzlix" />
-  <meta property="og:title" content="다운로드 & 시스템 사양 · Puzzli AI" />
-  <meta property="og:description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4) 및 업데이트 내역을 확인하세요." />
+  <meta property="og:title" content="다운로드 &amp; 시스템 사양 · Puzzli AI" />
+  <meta property="og:description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4), 지원 범위 및 업데이트 내역을 확인하세요." />
   <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,13 +23,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="../css/main.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"
-    }
-  }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,7 +43,7 @@
   <script src="../js/site.js" defer></script>
 </head>
 <body>
-  
+
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="../index.html" id="nav-brand">
@@ -59,11 +52,11 @@
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="../index.html" class="">홈</a>
-        <a href="../features/index.html" class="">기능</a>
-        <a href="../guide/index.html" class="">가이드</a>
+        <a href="../index.html">홈</a>
+        <a href="../features/index.html">기능</a>
+        <a href="../guide/index.html">가이드</a>
         <a href="../download/index.html" class="active">다운로드</a>
-        <a href="../studio/index.html" class="">스튜디오</a>
+        <a href="../studio/index.html">스튜디오</a>
       </nav>
 
       <div class="nav-actions">
@@ -71,9 +64,9 @@
           <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
         </button>
-        <a href="../download/index.html" class="btn btn-primary btn-sm" id="header-download-cta">
+        <a href="../download/index.html" class="ed-btn-primary" id="header-download-cta" style="height:36px; padding:0 14px; font-size:13.5px;">
           <span>다운로드</span>
-          <span class="btn-arrow" aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -82,207 +75,256 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
-      <a href="../index.html" class="">홈</a>
-      <a href="../features/index.html" class="">기능</a>
-      <a href="../guide/index.html" class="">가이드</a>
+      <a href="../index.html">홈</a>
+      <a href="../features/index.html">기능</a>
+      <a href="../guide/index.html">가이드</a>
       <a href="../download/index.html" class="active">다운로드</a>
-      <a href="../studio/index.html" class="">스튜디오</a>
-      <a href="../privacy/index.html" class="">개인정보처리방침</a>
+      <a href="../studio/index.html">스튜디오</a>
+      <a href="../privacy/index.html">개인정보처리방침</a>
     </nav>
   </header>
 
   <main>
-    <section class="container page-hero reveal is-visible">
-  <span class="section-tag">다운로드 · v0.7.0</span>
-  <h1>Puzzli AI Desktop</h1>
-  <p>Rust + Tauri 2 초경량 네이티브 앱 · 내 PC 로컬 AI (Ollama · Gemma 4) &amp; AI CLI 터미널 지원.</p>
-</section>
-
-<section class="section-tight">
-  <div class="container reveal">
-    <div class="download-box" data-os-box>
-      <div>
-        <div class="os-tabs" role="tablist" aria-label="운영체제 선택">
-          <button type="button" class="os-tab active" data-os-tab="windows">Windows (공개 베타)</button>
-          <button type="button" class="os-tab" data-os-tab="macos">macOS (준비 중)</button>
+    <!-- ==================== EDITORIAL HERO + QUICK JUMP BAR ==================== -->
+    <section class="ed-hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="ed-hero-head">
+          <p class="ed-eyebrow"><span class="ed-ai-dot" aria-hidden="true"></span>Puzzli AI v0.7.0 · 다운로드 &amp; 시스템 사양</p>
+          <h1 class="ed-title">내 PC에 바로 설치하는<br />Puzzli AI Desktop</h1>
+          <p class="ed-sub">Rust + Tauri v2 기반 초경량 네이티브 설치 파일(약 16 MB). 설치 직후 하드웨어 사양을 감지해 로컬 AI(Ollama · Gemma 4)를 자동 구성하거나, 모델 설치 없이 폴더 관리·멀티 CLI 터미널부터 즉시 실행할 수 있습니다.</p>
         </div>
 
-        <div data-os-panel="windows">
-          <span class="version-tag">v0.7.0 · 2026-12-21 · 약 16 MB</span>
-          <h2 style="margin:0 0 18px; font-family:var(--font-display); font-size:28px; font-weight:800; letter-spacing:-0.03em;">Puzzli AI for Windows (64-bit)</h2>
+        <nav class="ft-jump-bar" aria-label="다운로드 목차 바로가기">
+          <a href="#installer" class="ft-jump-chip"><span>[01]</span>설치 파일</a>
+          <a href="#specs" class="ft-jump-chip"><span>[02]</span>PC 사양별 추천</a>
+          <a href="#scope" class="ft-jump-chip"><span>[03]</span>지원 범위 · 로드맵</a>
+          <a href="#release" class="ft-jump-chip"><span>[04]</span>릴리스 노트 · 피드백</a>
+        </nav>
+      </div>
+    </section>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="https://dl.puzzlix.info/Puzzli_0.7.0_x64-setup.exe" class="btn btn-primary btn-lg" id="dl-setup-btn">
-              <span>설치 파일 다운로드 (.exe)</span>
-              <span class="btn-arrow" aria-hidden="true">↓</span>
-            </a>
-            <button type="button" class="btn btn-glass btn-lg" id="dl-store-btn" disabled style="opacity:0.55; cursor:not-allowed;" title="정식 심사 준비 중입니다">
-              <span>Microsoft Store (심사 예정)</span>
-            </button>
+    <!-- ==================== [01] INSTALLER PANEL (WINDOWS / MACOS) ==================== -->
+    <section class="ed-section" id="installer">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[01]</span>
+          <h2 class="ed-aside-title">설치 파일</h2>
+          <p class="ed-aside-desc">Windows 11 / 10 (64-bit) 공개 베타를 바로 설치할 수 있으며, macOS 네이티브 빌드를 준비 중입니다.</p>
+        </aside>
+
+        <div class="dl-box" data-os-box>
+          <div class="dl-os-bar">
+            <div class="dl-os-tabs" role="tablist" aria-label="운영체제 선택">
+              <button type="button" class="dl-os-tab active" data-os-tab="windows">Windows (공개 베타)</button>
+              <button type="button" class="dl-os-tab" data-os-tab="macos">macOS (준비 중)</button>
+            </div>
+            <span class="dl-os-meta">v0.7.0 · 2026-12-21 · 약 16 MB</span>
           </div>
 
-          <div class="tip-note" style="margin-top:16px;">
-            <strong>PC 사양 자동 맞춤:</strong> RAM 16GB 이상 PC는 앱 내 <strong>원클릭 로컬 AI(Ollama · Gemma 4)</strong>를 자동 추천하며, AI 설치를 건너뛰어도 <strong>폴더 관리·브리핑 보드·내장 CLI 터미널</strong>을 바로 사용할 수 있습니다.
-          </div>
+          <div class="dl-panel-grid">
+            <div class="dl-panel-main">
+              <!-- Windows Panel -->
+              <div data-os-panel="windows">
+                <span class="dl-tag">WINDOWS 11 / 10 · 64-BIT · NSIS INSTALLER</span>
+                <h2 class="dl-panel-title">Puzzli AI for Windows</h2>
 
-          <div class="tip-note" style="margin-top:10px;">
-            <strong>안심 설치 · 깔끔한 제거:</strong> 독립 스튜디오 앱이라 첫 실행 시 Windows 파란 보호 창(<code>Windows의 PC 보호</code>)이 뜰 수 있습니다. <strong>[추가 정보] → [실행]</strong>으로 정상 설치되며, 백그라운드 상주 서비스 없이 Windows 설정에서 언제든 깔끔하게 삭제할 수 있습니다.
-          </div>
+                <div class="dl-btn-row">
+                  <a href="https://dl.puzzlix.info/Puzzli_0.7.0_x64-setup.exe" class="ed-btn-primary" id="dl-setup-btn">
+                    <span>설치 파일 다운로드 (.exe)</span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                  <button type="button" class="ed-btn-ghost dl-disabled" id="dl-store-btn" disabled title="정식 심사 준비 중입니다">
+                    <span>Microsoft Store (심사 예정)</span>
+                  </button>
+                </div>
 
-          <div class="spec-list">
-            <div class="spec-item"><strong>운영체제</strong>Windows 11 / 10 (64-bit)</div>
-            <div class="spec-item"><strong>로컬 엔진</strong>Ollama · Gemma 4 (자동 사양 맞춤)</div>
-            <div class="spec-item"><strong>무결성 검증</strong>정식 파일 업로드 시 SHA-256 기재 예정</div>
-            <div class="spec-item"><strong>런타임 · 게시자</strong>내장 WebView2 · Puzzlix</div>
+                <div class="dl-notes">
+                  <div class="dl-note">
+                    <strong>PC 사양 자동 맞춤:</strong> RAM 16GB 이상 PC는 앱 내 <strong>원클릭 로컬 AI(Ollama · Gemma 4)</strong>를 자동 추천하며, AI 설치를 건너뛰어도 <strong>폴더 관리·브리핑 보드·내장 CLI 터미널</strong>을 바로 사용할 수 있습니다.
+                  </div>
+                  <div class="dl-note">
+                    <strong>안심 설치 · 깔끔한 제거:</strong> 독립 스튜디오 앱 특성상 첫 실행 시 Windows 파란 보호 창(<code>Windows의 PC 보호</code>)이 뜰 수 있습니다. <strong>[추가 정보] → [실행]</strong>으로 정상 설치되며, 백그라운드 상주 서비스 없이 Windows 설정에서 언제든 깔끔하게 삭제할 수 있습니다.
+                  </div>
+                </div>
+
+                <div class="dl-spec-grid">
+                  <div class="dl-spec-cell"><strong>운영체제</strong>Windows 11 / 10 (64-bit)</div>
+                  <div class="dl-spec-cell"><strong>로컬 엔진</strong>Ollama · Gemma 4 (자동 사양 맞춤)</div>
+                  <div class="dl-spec-cell"><strong>무결성 검증</strong>정식 배포 시 SHA-256 기재 예정</div>
+                  <div class="dl-spec-cell"><strong>런타임 · 게시자</strong>내장 WebView2 · Puzzlix</div>
+                </div>
+              </div>
+
+              <!-- macOS Panel -->
+              <div data-os-panel="macos" style="display:none;">
+                <span class="dl-tag">COMING SOON · APPLE SILICON &amp; INTEL</span>
+                <h2 class="dl-panel-title">Puzzli AI for macOS (.dmg)</h2>
+
+                <div class="dl-btn-row">
+                  <a href="mailto:dev1@puzzlix.info?subject=%5BPuzzli%20AI%20macOS%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D" class="ed-btn-primary">
+                    <span>macOS 출시 알림 요청</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="../changelog/index.html" class="ed-btn-ghost">
+                    <span>업데이트 기록 보기</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+
+                <div class="dl-notes">
+                  <div class="dl-note">
+                    <strong>동일 Rust 네이티브 코어:</strong> Windows 버전과 동일한 Rust + Tauri v2 엔진, Ollama 로컬 추론, 멀티 CLI PTY 워크벤치를 macOS 환경에 맞춰 최적화하고 있습니다.
+                  </div>
+                </div>
+
+                <div class="dl-spec-grid">
+                  <div class="dl-spec-cell"><strong>지원 칩셋</strong>Apple Silicon (M1~M4) · Intel</div>
+                  <div class="dl-spec-cell"><strong>코어 엔진</strong>Rust + Tauri v2 · Ollama 로컬 AI</div>
+                  <div class="dl-spec-cell"><strong>키 보관</strong>macOS Keychain 지원 예정</div>
+                  <div class="dl-spec-cell"><strong>게시자</strong>Puzzlix</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dl-panel-side">
+              <img src="../assets/puzzli-app-icon.png" alt="Puzzli AI 아이콘" class="dl-app-icon" />
+              <div class="dl-side-links">
+                <a href="../guide/index.html" class="dl-side-link">3단계 시작 가이드 보기 →</a>
+                <a href="../privacy/index.html" class="dl-side-link">개인정보처리방침 →</a>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div data-os-panel="macos" style="display:none;">
-          <span class="version-tag">COMING SOON · Apple Silicon &amp; Intel</span>
-          <h2 style="margin:0 0 18px; font-family:var(--font-display); font-size:28px; font-weight:800; letter-spacing:-0.03em;">Puzzli AI for macOS (.dmg)</h2>
+    <!-- ==================== [02] PC SPEC RECOMMENDATION ==================== -->
+    <section class="ed-section" id="specs">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[02]</span>
+          <h2 class="ed-aside-title">PC 사양별 자동 추천</h2>
+          <p class="ed-aside-desc">설치 후 첫 실행에서 내 PC의 RAM과 GPU 사양을 감지해 가장 쾌적한 엔진과 모델 크기를 제안합니다.</p>
+        </aside>
 
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <a href="../changelog/index.html" class="btn btn-glass btn-lg">
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>PC 사양 구분</th>
+                <th>자동 추천 엔진 · 모델</th>
+                <th class="col-puzzli">활용 범위</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>저사양 · AI 미설치 PC</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 16GB 미만 · 모델 미설치</span></td>
+                <td><strong>AI 설치 건너뛰기 · CLI 허브</strong></td>
+                <td class="col-puzzli">폴더 관리 · 브리핑 보드 · PowerShell / Claude Code / Codex / Antigravity 실행</td>
+              </tr>
+              <tr>
+                <td><strong>일반 사무·개발 노트북</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 16GB 이상</span></td>
+                <td>로컬 <strong>Gemma 4 (e2b / e4b)</strong></td>
+                <td class="col-puzzli">오프라인 채팅 · 오피스 5종 사내 문서 RAG · 이미지 분석</td>
+              </tr>
+              <tr>
+                <td><strong>고성능 GPU 워크스테이션</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">VRAM 8~24GB+</span></td>
+                <td>로컬 <strong>Gemma 4 (e4b / 12b / 26b)</strong></td>
+                <td class="col-puzzli">초고속 로컬 스트리밍 · 8K~16K 긴 문맥 · 깊게 생각하기</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [03] HONEST SCOPE & ROADMAP ==================== -->
+    <section class="ed-section" id="scope">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[03]</span>
+          <h2 class="ed-aside-title">지원 범위 · 로드맵</h2>
+          <p class="ed-aside-desc">v0.7.0에서 바로 검증된 기능과 현재 제한 사항, 예정된 업데이트 계획을 투명하게 안내합니다.</p>
+        </aside>
+
+        <div class="dl-scope-grid">
+          <article class="dl-scope-card">
+            <span class="dl-tag">V0.7.0 · NOW AVAILABLE</span>
+            <h3>지금 바로 할 수 있는 일</h3>
+            <ul class="dl-scope-list">
+              <li><strong>로컬 AI 채팅</strong>: 원클릭 로컬 AI(Ollama · Gemma 4 + 비전 이미지 분석), 1회성 깊게 생각하기, 필요 시 클라우드 모델 전환</li>
+              <li><strong>로컬 전용 오피스 5종 RAG</strong>: <code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>·<code>.html</code> 검색, BM25+자모 보정, 원본 바로 열기, 기본 내장 <strong>'퍼즐리설명서' 4종</strong></li>
+              <li><strong>Code 탭 · 멀티 CLI 터미널 허브</strong>: AI 없이도 폴더 등록·PowerShell / Claude Code / Codex / Antigravity 실행, 작업 상태 감지, 재시작 세션 복원</li>
+              <li><strong>브리핑 보드 &amp; 스킬 닥터</strong>: 변경 감지 수동 브리핑, 64KB 핵심 섹션 발췌, 직접 기록 3컬럼, 작업 지시서 복사, <code>.md</code> 편집, AI 규칙 진단</li>
+            </ul>
+          </article>
+
+          <article class="dl-scope-card">
+            <span class="dl-tag">LIMITS &amp; ROADMAP</span>
+            <h3>현재 제한 사항과 예정 로드맵</h3>
+            <ul class="dl-scope-list">
+              <li><strong>현재 제한</strong>: 실시간 인터넷 웹 검색, 이미지 스캔본 PDF OCR은 현재 미지원(텍스트 선택 가능 문서 지원)</li>
+              <li><strong>로컬-퍼스트 보안 경계</strong>: 사내·개인 문서 RAG는 내 PC 로컬 AI에서만 작동하며 외부 서버로 전송되지 않습니다</li>
+              <li><strong>업데이트 예정 ①</strong>: macOS(Apple Silicon · Intel) 네이티브 빌드 및 Keychain 자격 증명 보관 지원</li>
+              <li><strong>업데이트 예정 ②</strong>: 선택형 실시간 웹 검색 토글 및 하드웨어 맞춤 추천 모델 카탈로그 고도화</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [04] RELEASE NOTES & FEEDBACK ==================== -->
+    <section class="ed-section" id="release">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[04]</span>
+          <h2 class="ed-aside-title">릴리스 노트 · 피드백</h2>
+          <p class="ed-aside-desc">버전별 개선 이력을 확인하거나 개선 의견·버그 제보를 스튜디오 공식 메일로 바로 보낼 수 있습니다.</p>
+        </aside>
+
+        <div class="dl-release-bar">
+          <div>
+            <h3>v0.7.0 업데이트 기록과 피드백 채널</h3>
+            <p>버전별 기능 추가, 성능 최적화 및 보안 패치 이력을 확인하세요. 버그 제보는 <strong>dev1@puzzlix.info</strong>로 직접 접수됩니다.</p>
+          </div>
+          <div class="dl-btn-row">
+            <a href="../changelog/index.html" class="ed-btn-ghost">
               <span>업데이트 기록 보기</span>
-              <span class="btn-arrow" aria-hidden="true">→</span>
+              <span aria-hidden="true">→</span>
             </a>
-            <a href="mailto:dev1@puzzlix.info?subject=%5BPuzzli%20AI%20macOS%20%EC%B6%9C%EC%8B%9C%20%EC%95%8C%EB%A6%BC%5D" class="btn btn-glass btn-lg">
-              <span>macOS 출시 알림 요청</span>
+            <a href="mailto:dev1@puzzlix.info?subject=%5BPuzzli%20AI%20%ED%94%BC%EB%93%9C%EB%B0%B1%5D" class="ed-btn-ghost">
+              <span>버그·의견 보내기</span>
+              <span aria-hidden="true">↗</span>
             </a>
-          </div>
-
-          <div class="spec-list">
-            <div class="spec-item"><strong>지원 칩셋</strong>Apple Silicon (M1~M4) · Intel</div>
-            <div class="spec-item"><strong>엔진</strong>동일 Rust + Tauri 2 코어 · Ollama 로컬 AI</div>
-            <div class="spec-item"><strong>키 보관</strong>macOS Keychain 지원 예정</div>
-            <div class="spec-item"><strong>게시자</strong>Puzzlix</div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div style="display:flex; flex-direction:column; align-items:center; gap:16px;">
-        <img src="../assets/puzzli-app-icon.png" alt="Puzzli AI 아이콘" style="width:146px; height:146px; border-radius:28px; box-shadow:var(--shadow-window);" />
-        <a href="../guide/index.html" style="font-size:13.5px; font-weight:600; color:var(--cobalt-text);">2단계 시작 가이드 보기 →</a>
+    <!-- ==================== QUIET CRAFT CTA ==================== -->
+    <section class="ed-section" style="padding-bottom:88px;">
+      <div class="container reveal">
+        <div class="ed-cta">
+          <div class="ed-cta-left">
+            <img src="../assets/puzzli-coding.png" alt="퍼즐리 마스코트" class="ed-cta-mascot" />
+            <div>
+              <h2>Puzzli AI를 만드는 스튜디오가 궁금하신가요</h2>
+              <p>AI 시스템 엔지니어링 철학과 공식 마스코트 퍼즐리, 다음 제품 라인업을 만나보세요.</p>
+            </div>
+          </div>
+          <div class="ed-actions" style="margin-top:0;">
+            <a href="https://dl.puzzlix.info/Puzzli_0.7.0_x64-setup.exe" class="ed-btn-primary">
+              <span>Windows 다운로드 (.exe)</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="../studio/index.html" class="ed-btn-ghost">
+              <span>스튜디오 소개</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- PC Spec Recommendation Table -->
-<section class="section" style="padding-bottom:16px;">
-  <div class="container reveal">
-    <div class="section-head" style="margin-bottom:24px;">
-      <span class="section-tag">PC 사양별 자동 추천</span>
-      <h2 class="section-title">내 컴퓨터에 맞는 AI 엔진을 앱이 자동으로 골라드립니다</h2>
-      <p class="section-sub">설치 후 첫 화면에서 하드웨어 사양을 감지해 가장 쾌적한 AI 엔진과 모델 크기를 추천합니다.</p>
-    </div>
-
-    <div class="compare-wrap">
-      <table class="compare-table">
-        <thead>
-          <tr>
-            <th>PC 사양 구분</th>
-            <th>자동 추천 엔진 · 모델</th>
-            <th class="col-puzzli">활용 범위</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>저사양 · AI 미설치 PC</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 16GB 미만 · 모델 미설치</span></td>
-            <td><strong>AI 설치 건너뛰기 · CLI 허브</strong></td>
-            <td class="col-puzzli">폴더 관리 · 브리핑 보드 · PowerShell / Claude Code / Codex 실행</td>
-          </tr>
-          <tr>
-            <td><strong>일반 사무·개발 노트북</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 16GB 이상</span></td>
-            <td>로컬 <strong>Gemma 4 (e2b / e4b)</strong></td>
-            <td class="col-puzzli">오프라인 채팅 · 오피스 5종 사내 문서 RAG · 이미지 분석</td>
-          </tr>
-          <tr>
-            <td><strong>고성능 GPU 워크스테이션</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">VRAM 8~24GB+</span></td>
-            <td>로컬 <strong>Gemma 4 (e4b / 12b / 26b)</strong></td>
-            <td class="col-puzzli">초고속 로컬 스트리밍 · 8K~16K 긴 문맥 · 깊게 생각하기</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- Honest Scope & Upcoming Roadmap -->
-<section class="section" style="padding-bottom:20px;">
-  <div class="container reveal">
-    <div class="section-head" style="margin-bottom:24px;">
-      <span class="section-tag">지원 범위 · 업데이트 예정</span>
-      <h2 class="section-title">v0.7.0에서 바로 쓸 수 있는 기능과 다음 계획을 투명하게 안내합니다</h2>
-    </div>
-
-    <div class="grid-2">
-      <article class="card">
-        <span class="recipe-kind">v0.7.0 · 지금 바로 사용</span>
-        <h3>지금 바로 할 수 있는 일</h3>
-        <ul class="card-list">
-          <li><strong>로컬 AI 채팅</strong>: 원클릭 로컬 AI(Ollama · Gemma 4 + 비전 이미지 분석) · 1회성 깊게 생각하기</li>
-          <li><strong>로컬 전용 오피스 5종 RAG</strong>: <code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>·<code>.html</code> 검색, BM25+자모 보정, 원본 파일 바로 열기, 기본 내장 <strong>'퍼즐리설명서' 4종</strong></li>
-          <li><strong>Code 탭 · CLI 멀티 터미널 허브</strong>: AI 없이도 폴더 등록·PowerShell/Claude/Codex/Antigravity 터미널 바로 시작, 작업 상태 감지, 재시작 세션 복원</li>
-          <li><strong>브리핑 보드 &amp; 스킬 닥터</strong>: 변경 감지 수동 브리핑, 64KB 핵심 섹션 발췌, 직접 기록 3컬럼, 작업 지시서 복사, <code>.md</code> 편집, AI 규칙 진단</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <span class="recipe-kind">현재 제한 · 다음 업데이트 예정</span>
-        <h3>현재 제한 사항과 예정 로드맵</h3>
-        <ul class="card-list">
-          <li><strong>현재 제한</strong>: 실시간 인터넷 웹 검색, 이미지 스캔본 PDF OCR은 현재 미지원(텍스트 선택 가능 문서 지원)</li>
-          <li><strong>로컬-퍼스트 보안 경계</strong>: 사내·개인 문서 RAG는 내 PC 로컬 AI에서만 작동하며 외부로 전송되지 않습니다</li>
-          <li><strong>업데이트 예정 ①</strong>: macOS(Apple Silicon · Intel) 네이티브 빌드 및 Keychain 지원</li>
-          <li><strong>업데이트 예정 ②</strong>: 선택형 실시간 웹 검색 토글 및 AI 추천 모델 원격 카탈로그</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:12px;">
-  <div class="container reveal">
-    <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;">
-      <div>
-        <span class="section-tag" style="margin-bottom:6px;">릴리스 노트 · 피드백</span>
-        <h2 style="margin:0 0 6px; font-family:var(--font-display); font-size:22px; font-weight:800; letter-spacing:-0.025em;">최신 업데이트 내역</h2>
-        <p style="margin:0; font-size:14px; color:var(--ink-muted);">v0.7.0 대형 개편을 포함한 버전별 기능 추가, 성능 최적화 및 보안 패치 기록을 확인하세요.</p>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="../changelog/index.html" class="btn btn-glass">
-          <span>업데이트 기록 보기</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
-        <a href="mailto:dev1@puzzlix.info?subject=%5BPuzzli%20AI%20%ED%94%BC%EB%93%9C%EB%B0%B1%5D" class="btn btn-glass">
-          <span>버그·의견 보내기</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section-tight">
-  <div class="container reveal">
-    <div class="cta-banner">
-      <div>
-        <h2>Puzzli AI를 만드는 스튜디오가 궁금하신가요</h2>
-        <p>공식 마스코트 퍼즐리와 앞으로 선보일 Puzzli Book·Puzzli Game을 만나보세요.</p>
-      </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="https://dl.puzzlix.info/Puzzli_0.7.0_x64-setup.exe" class="btn btn-primary btn-lg">
-          <span>Windows 다운로드 (.exe)</span>
-          <span class="btn-arrow" aria-hidden="true">↓</span>
-        </a>
-        <a href="../studio/index.html" class="btn btn-glass btn-lg">
-          <span>다음 · 스튜디오 소개</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -304,6 +346,5 @@
     </div>
   </footer>
 
-  
 </body>
 </html>

@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
-  <title>Puzzlix 스튜디오 — 퍼즐리와 함께 만드는 소프트웨어 · Puzzli AI</title>
-  <meta name="description" content="Puzzlix 스튜디오 소개, 공식 마스코트 퍼즐리(Puzzli), Puzzli Book 웹북 플랫폼, Puzzli Game 및 공식 문의처 안내입니다." />
+
+  <title>Puzzlix 스튜디오 — 독립 AI 시스템 엔지니어링 스튜디오 · Puzzli AI</title>
+  <meta name="description" content="Puzzlix AI 시스템 엔지니어링 스튜디오 소개, 핵심 리서치 영역, Puzzli 제품 라인업(Puzzli AI·Book·Game), 공식 마스코트 퍼즐리 및 문의처 안내입니다." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Puzzlix" />
-  <meta property="og:title" content="Puzzlix 스튜디오 — 퍼즐리와 함께 만드는 소프트웨어 · Puzzli AI" />
-  <meta property="og:description" content="Puzzlix 스튜디오 소개, 공식 마스코트 퍼즐리(Puzzli), Puzzli Book 웹북 플랫폼, Puzzli Game 및 공식 문의처 안내입니다." />
+  <meta property="og:title" content="Puzzlix 스튜디오 — 독립 AI 시스템 엔지니어링 스튜디오 · Puzzli AI" />
+  <meta property="og:description" content="로컬 추론 오케스트레이션, Tree-sitter AST 코드 이해, 문맥 예산 제어, 격리된 멀티 에이전트 런타임을 Rust 네이티브 소프트웨어로 구현하는 독립 AI 스튜디오입니다." />
   <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -23,34 +23,28 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
   <link rel="stylesheet" href="../css/main.css" />
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"
-    }
-  }
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Puzzli AI",
-    "url": "https://ai.puzzlix.info",
-    "operatingSystem": "Windows 10, Windows 11",
-    "applicationCategory": "ProductivityApplication",
-    "softwareVersion": "v0.7.0",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Puzzlix",
-      "url": "https://puzzlix.info",
-      "email": "dev1@puzzlix.info"
+    "@type": "Organization",
+    "name": "Puzzlix",
+    "url": "https://puzzlix.info",
+    "email": "dev1@puzzlix.info",
+    "founder": {
+      "@type": "Person",
+      "name": "김근호"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Busan",
+      "addressCountry": "KR"
     }
   }
   </script>
   <script src="../js/site.js" defer></script>
 </head>
 <body>
-  
+
   <header class="site-header">
     <div class="container nav-bar">
       <a class="brand-link" href="../index.html" id="nav-brand">
@@ -59,10 +53,10 @@
       </a>
 
       <nav class="nav-links" aria-label="주요 메뉴">
-        <a href="../index.html" class="">홈</a>
-        <a href="../features/index.html" class="">기능</a>
-        <a href="../guide/index.html" class="">가이드</a>
-        <a href="../download/index.html" class="">다운로드</a>
+        <a href="../index.html">홈</a>
+        <a href="../features/index.html">기능</a>
+        <a href="../guide/index.html">가이드</a>
+        <a href="../download/index.html">다운로드</a>
         <a href="../studio/index.html" class="active">스튜디오</a>
       </nav>
 
@@ -71,9 +65,9 @@
           <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
         </button>
-        <a href="../download/index.html" class="btn btn-primary btn-sm" id="header-download-cta">
+        <a href="../download/index.html" class="ed-btn-primary" id="header-download-cta" style="height:36px; padding:0 14px; font-size:13.5px;">
           <span>다운로드</span>
-          <span class="btn-arrow" aria-hidden="true">↗</span>
+          <span aria-hidden="true">↗</span>
         </a>
         <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -82,139 +76,218 @@
     </div>
 
     <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
-      <a href="../index.html" class="">홈</a>
-      <a href="../features/index.html" class="">기능</a>
-      <a href="../guide/index.html" class="">가이드</a>
-      <a href="../download/index.html" class="">다운로드</a>
+      <a href="../index.html">홈</a>
+      <a href="../features/index.html">기능</a>
+      <a href="../guide/index.html">가이드</a>
+      <a href="../download/index.html">다운로드</a>
       <a href="../studio/index.html" class="active">스튜디오</a>
-      <a href="../privacy/index.html" class="">개인정보처리방침</a>
+      <a href="../privacy/index.html">개인정보처리방침</a>
     </nav>
   </header>
 
   <main>
-    <section class="container page-hero reveal is-visible">
-  <span class="section-tag">Puzzlix AI 스튜디오</span>
-  <h1>AI 기술을 연구하고 활용해<br />일상의 생산성과 즐거움을 만듭니다</h1>
-  <p>로컬 LLM, 문서 검색(RAG), 에이전트 워크플로까지 — 다양한 AI 기술을 깊이 연구하고 실제 업무와 일상에 바로 쓰이는 빠르고 안전한 소프트웨어로 구현하는 독립 AI 스튜디오입니다.</p>
-</section>
+    <!-- ==================== EDITORIAL HERO + QUICK JUMP BAR ==================== -->
+    <section class="ed-hero" style="padding-bottom:44px;">
+      <div class="container">
+        <div class="ed-hero-head">
+          <p class="ed-eyebrow"><span class="ed-ai-dot" aria-hidden="true"></span>PUZZLIX · INDEPENDENT AI SYSTEMS STUDIO</p>
+          <h1 class="ed-title">AI 시스템을 설계하고,<br />네이티브 소프트웨어로 완성합니다</h1>
+          <p class="ed-sub">단순한 API 래퍼를 넘어섭니다. Puzzlix는 제한된 로컬 하드웨어에서의 추론 오케스트레이션, Tree-sitter AST 코드 구조 이해, 정밀 문맥 예산 제어(Context Budgeting), 격리된 멀티 에이전트 런타임을 Rust 네이티브 레이어에서 직접 설계하는 독립 AI 시스템 스튜디오입니다.</p>
+        </div>
 
-<section class="section-tight">
-  <div class="container grid-3 reveal">
-    <article class="card card-hover">
-      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <img src="../assets/puzzli-thinking.png" alt="Puzzli" style="width:102px; height:102px; object-fit:contain;" />
+        <nav class="ft-jump-bar" aria-label="스튜디오 목차 바로가기">
+          <a href="#research" class="ft-jump-chip"><span>[01]</span>리서치 &amp; 엔지니어링</a>
+          <a href="#universe" class="ft-jump-chip"><span>[02]</span>프로덕트 라인업</a>
+          <a href="#mascot" class="ft-jump-chip"><span>[03]</span>공식 마스코트 퍼즐리</a>
+          <a href="#company" class="ft-jump-chip"><span>[04]</span>스튜디오 정보 · 문의</a>
+        </nav>
       </div>
-      <span class="version-tag">v0.7.0</span>
-      <h3>Puzzli AI</h3>
-      <p>로컬 LLM·오피스 5종 RAG·AI CLI 멀티 터미널을 통합한 내 PC 로컬-퍼스트 AI 작업실.</p>
-    </article>
+    </section>
 
-    <article class="card card-hover">
-      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <img src="../assets/puzzli-book.png" alt="Puzzli Book" style="width:102px; height:102px; object-fit:contain;" />
+    <!-- ==================== [01] RESEARCH & AI SYSTEMS ENGINEERING ==================== -->
+    <section class="ed-section" id="research">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[01]</span>
+          <h2 class="ed-aside-title">리서치 &amp; 엔지니어링</h2>
+          <p class="ed-aside-desc">프런티어 AI 기술을 논문이나 데모에 두지 않고, 저지연·고신뢰 네이티브 시스템으로 내재화합니다.</p>
+        </aside>
+
+        <div class="ed-arch-grid">
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">01</span>
+              <h3>Local-First Inference Orchestration</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Rust Native</span>
+              <span class="ed-tech-tag">HW Profiling</span>
+              <span class="ed-tech-tag">Hybrid Routing</span>
+            </div>
+            <p class="ed-arch-body">사용자 기기의 RAM·VRAM 대역폭을 실시간 감지해 메모리 병목 없는 추론 프로파일을 구성하고, 로컬 네이티브 스트리밍과 클라우드 모델 전환을 단일 추상화 계층에서 제어합니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">02</span>
+              <h3>Structured Code &amp; Document Grounding</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Tree-sitter AST</span>
+              <span class="ed-tech-tag">Context Budget</span>
+              <span class="ed-tech-tag">Jamo BM25</span>
+            </div>
+            <p class="ed-arch-body">소스 코드는 AST 선언부·심볼 지도로 파싱하고, 한국어 오피스 문서(HWPX·PDF·Office)는 자모 보정 인덱싱과 정밀 문맥 예산 배분을 결합해 제한된 로컬 컨텍스트에서도 높은 근거 정확도를 유지합니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">03</span>
+              <h3>Isolated Multi-Agent Execution Runtime</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Native PTY</span>
+              <span class="ed-tech-tag">Session Sync</span>
+              <span class="ed-tech-tag">Rule Audit</span>
+            </div>
+            <p class="ed-arch-body">Claude Code·Codex·Antigravity 등 복수의 코딩 에이전트와 셸을 프로젝트별 독립 PTY 프로세스로 격리 운용하며, 규칙 충돌 진단(스킬 닥터)과 작업 컨텍스트 복원을 네이티브 수준에서 자동화합니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">04</span>
+              <h3>Zero-Relay Security &amp; Verification</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Loopback Only</span>
+              <span class="ed-tech-tag">OS Keychain</span>
+              <span class="ed-tech-tag">Zero Telemetry</span>
+            </div>
+            <p class="ed-arch-body">폐쇄망·산업 현장 환경을 전제로 루프백 격리, OS 키체인 저장, Human-in-the-Loop 권한 승인 게이트를 기본 설계에 반영하며, 실측 벤치마크와 자동 회귀 검증으로 체감 품질을 지속적으로 끌어올립니다.</p>
+          </article>
+        </div>
       </div>
-      <span class="version-tag" style="color:var(--ink-muted);">개발 중</span>
-      <h3>Puzzli Book</h3>
-      <p>AI 기반 요약·탐색과 인터랙티브 읽기 경험을 결합한 차세대 디지털 웹북 플랫폼.</p>
-    </article>
+    </section>
 
-    <article class="card card-hover">
-      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
-        <img src="../assets/puzzli-game.png" alt="Puzzli Game" style="width:102px; height:102px; object-fit:contain;" />
+    <!-- ==================== [02] PUZZLI PRODUCT UNIVERSE ==================== -->
+    <section class="ed-section" id="universe">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[02]</span>
+          <h2 class="ed-aside-title">프로덕트 라인업</h2>
+          <p class="ed-aside-desc">시스템 엔지니어링으로 다진 AI 코어를 개발·업무 작업실에서 웹북과 게임까지 확장합니다.</p>
+        </aside>
+
+        <div class="st-product-grid">
+          <article class="st-product-card">
+            <div class="st-product-visual">
+              <img src="../assets/puzzli-thinking.png" alt="Puzzli AI" />
+            </div>
+            <span class="st-product-status live">v0.7.0 · PUBLIC BETA</span>
+            <h3>Puzzli AI</h3>
+            <p>로컬 LLM 추론, 사내 오피스 문서 RAG, 멀티 CLI PTY 워크벤치를 Rust 네이티브로 통합한 내 PC 오프라인 로컬 AI 작업실.</p>
+            <a href="../features/index.html" class="st-product-link">핵심 기능 살펴보기 →</a>
+          </article>
+
+          <article class="st-product-card">
+            <div class="st-product-visual">
+              <img src="../assets/puzzli-book.png" alt="Puzzli Book" />
+            </div>
+            <span class="st-product-status">IN DEVELOPMENT</span>
+            <h3>Puzzli Book</h3>
+            <p>구조화된 문맥 요약·개념 탐색과 인터랙티브 읽기 경험을 결합해 지식 습득 흐름을 새롭게 설계하는 차세대 AI 디지털 웹북 플랫폼.</p>
+          </article>
+
+          <article class="st-product-card">
+            <div class="st-product-visual">
+              <img src="../assets/puzzli-game.png" alt="Puzzli Game" />
+            </div>
+            <span class="st-product-status">UPCOMING</span>
+            <h3>Puzzli Game</h3>
+            <p>경량 AI 상호작용과 퍼즐리 고유의 따뜻한 감성을 결합해 일상 속 짧은 몰입과 휴식을 채우는 캐주얼 게임.</p>
+          </article>
+        </div>
       </div>
-      <span class="version-tag" style="color:var(--ink-muted);">준비 중</span>
-      <h3>Puzzli Game</h3>
-      <p>AI 기술과 퍼즐리의 감성을 결합해 일상 속 짧은 휴식을 채우는 캐주얼 게임.</p>
-    </article>
-  </div>
-</section>
+    </section>
 
-<section class="section" style="padding-bottom:12px;">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="section-tag">스튜디오 철학</span>
-      <h2 class="section-title">AI 연구를 매일 손이 가는 도구로</h2>
-      <p class="section-sub">최신 AI 기술을 복잡한 실험에 머무르게 하지 않고, 실행 속도·프라이버시·직관적인 사용성까지 갖춘 실전 네이티브 소프트웨어로 완성합니다.</p>
-    </div>
+    <!-- ==================== [03] OFFICIAL MASCOT ==================== -->
+    <section class="ed-section" id="mascot">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[03]</span>
+          <h2 class="ed-aside-title">공식 마스코트 퍼즐리</h2>
+          <p class="ed-aside-desc">정교한 AI 시스템이 차갑게 느껴지지 않도록, Puzzlix의 모든 제품에는 공식 마스코트 '퍼즐리'가 함께합니다.</p>
+        </aside>
 
-    <div class="grid-2">
-      <article class="card">
-        <span class="recipe-kind">01 · 로컬 AI 엔지니어링 &amp; 프라이버시</span>
-        <h3>내 PC에서 빠르고 안전하게</h3>
-        <p>로컬 모델 추론, 오피스 문서 파싱, 문맥 예산 관리를 Rust 네이티브 코어로 직접 설계해 사용자 기기에서 즉각 반응하는 AI 환경을 만듭니다.</p>
-        <ul class="card-list">
-          <li>Rust + Tauri 2 기반의 초경량 네이티브 아키텍처</li>
-          <li>대화·사내 문서·자격 증명을 로컬에만 보관하는 무중계 설계</li>
-          <li>실측 벤치마크와 자동 회귀 테스트로 체감 성능 지속 개선</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <span class="recipe-kind">02 · 일상의 생산성 &amp; 즐거움</span>
-        <h3>처음 써도 쉬운 AI, 함께 키우는 제품</h3>
-        <p>복잡한 설정 없이 누구나 바로 익혀 매일 쓰는 AI 제품을 목표로, 사용자의 실제 업무 흐름과 피드백을 빠르게 반영합니다.</p>
-        <ul class="card-list">
-          <li>사내 문서 검색부터 개발자 멀티 CLI 작업까지 하나의 차분한 작업실</li>
-          <li>AI 작업실(Puzzli AI)에서 웹북(Puzzli Book)·게임(Puzzli Game)으로 확장</li>
-          <li>제휴·피드백·버그 제보: <a href="mailto:dev1@puzzlix.info" style="color:var(--cobalt-text); font-weight:600;">dev1@puzzlix.info</a></li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container reveal">
-    <div class="section-head">
-      <span class="section-tag">공식 마스코트</span>
-      <h2 class="section-title">퍼즐리 (Puzzli)</h2>
-    </div>
-
-    <div class="mascot-grid">
-      <div class="mascot-tile"><img src="../assets/puzzli-welcome.png" alt="인사" /><span>인사</span></div>
-      <div class="mascot-tile"><img src="../assets/puzzli-thinking.png" alt="분석" /><span>분석</span></div>
-      <div class="mascot-tile"><img src="../assets/puzzli-coding.png" alt="코딩" /><span>코딩</span></div>
-      <div class="mascot-tile"><img src="../assets/puzzli-book.png" alt="웹북" /><span>웹북</span></div>
-      <div class="mascot-tile"><img src="../assets/puzzli-game.png" alt="게임" /><span>게임</span></div>
-      <div class="mascot-tile"><img src="../assets/puzzli-rest.png" alt="휴식" /><span>휴식</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:0;">
-  <div class="container reveal">
-    <div class="card">
-      <div class="spec-list" style="margin-top:0;">
-        <div class="spec-item"><strong>상호</strong>Puzzlix</div>
-        <div class="spec-item"><strong>대표</strong>김근호</div>
-        <div class="spec-item"><strong>이메일</strong><a href="mailto:dev1@puzzlix.info" style="color:var(--cobalt-text);">dev1@puzzlix.info</a></div>
-        <div class="spec-item"><strong>웹사이트</strong><a href="https://puzzlix.info" style="color:var(--cobalt-text);">puzzlix.info</a> (회사) · <a href="https://ai.puzzlix.info" style="color:var(--cobalt-text);">ai.puzzlix.info</a> (Puzzli AI)</div>
-        <div class="spec-item" style="grid-column: 1 / -1;"><strong>소재지</strong>Busan, Republic of Korea</div>
+        <div class="st-mascot-grid">
+          <div class="st-mascot-tile"><img src="../assets/puzzli-welcome.png" alt="인사하는 퍼즐리" /><span>인사</span></div>
+          <div class="st-mascot-tile"><img src="../assets/puzzli-thinking.png" alt="분석하는 퍼즐리" /><span>분석</span></div>
+          <div class="st-mascot-tile"><img src="../assets/puzzli-coding.png" alt="코딩하는 퍼즐리" /><span>코딩</span></div>
+          <div class="st-mascot-tile"><img src="../assets/puzzli-book.png" alt="웹북 퍼즐리" /><span>웹북</span></div>
+          <div class="st-mascot-tile"><img src="../assets/puzzli-game.png" alt="게임 퍼즐리" /><span>게임</span></div>
+          <div class="st-mascot-tile"><img src="../assets/puzzli-rest.png" alt="휴식하는 퍼즐리" /><span>휴식</span></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<section class="section-tight">
-  <div class="container reveal">
-    <div class="cta-banner">
-      <div>
-        <h2>퍼즐리와 함께 내 PC AI 작업실을 열어보세요</h2>
-        <p>중계 서버 없는 초경량 네이티브 데스크톱 앱을 지금 바로 만나보세요.</p>
+    <!-- ==================== [04] STUDIO INFO & CONTACT ==================== -->
+    <section class="ed-section" id="company">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[04]</span>
+          <h2 class="ed-aside-title">스튜디오 정보 · 문의</h2>
+          <p class="ed-aside-desc">기술 제휴, 폐쇄망 도입 상담, 제품 피드백은 공식 메일로 직접 응답합니다.</p>
+        </aside>
+
+        <div class="st-meta-grid">
+          <div class="st-meta-cell">
+            <strong>상호 · STUDIO</strong>
+            Puzzlix
+          </div>
+          <div class="st-meta-cell">
+            <strong>대표 · FOUNDER</strong>
+            김근호
+          </div>
+          <div class="st-meta-cell">
+            <strong>공식 이메일 · CONTACT</strong>
+            <a href="mailto:dev1@puzzlix.info">dev1@puzzlix.info</a>
+          </div>
+          <div class="st-meta-cell">
+            <strong>웹사이트 · DOMAINS</strong>
+            <a href="https://puzzlix.info">puzzlix.info</a> (회사) · <a href="https://ai.puzzlix.info">ai.puzzlix.info</a> (Puzzli AI)
+          </div>
+          <div class="st-meta-cell span-2">
+            <strong>소재지 · LOCATION</strong>
+            Busan, Republic of Korea
+          </div>
+        </div>
       </div>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <a href="../download/index.html" class="btn btn-primary btn-lg">
-          <span>Windows 다운로드</span>
-          <span class="btn-arrow" aria-hidden="true">↓</span>
-        </a>
-        <a href="../index.html" class="btn btn-glass btn-lg">
-          <span>다음 · 첫 화면으로</span>
-          <span class="btn-arrow" aria-hidden="true">→</span>
-        </a>
+    </section>
+
+    <!-- ==================== QUIET CRAFT CTA ==================== -->
+    <section class="ed-section" style="padding-bottom:88px;">
+      <div class="container reveal">
+        <div class="ed-cta">
+          <div class="ed-cta-left">
+            <img src="../assets/puzzli-welcome.png" alt="퍼즐리 마스코트" class="ed-cta-mascot" />
+            <div>
+              <h2>퍼즐리와 함께 내 PC AI 작업실을 열어보세요</h2>
+              <p>중계 서버 없이 내 PC에서 바로 동작하는 Rust 네이티브 AI 작업실을 지금 경험해 보세요.</p>
+            </div>
+          </div>
+          <div class="ed-actions" style="margin-top:0;">
+            <a href="../download/index.html" class="ed-btn-primary">
+              <span>Windows 다운로드</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a href="../index.html" class="ed-btn-ghost">
+              <span>첫 화면으로</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -236,6 +309,5 @@
     </div>
   </footer>
 
-  
 </body>
 </html>
