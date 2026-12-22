@@ -165,7 +165,7 @@
         <li><strong>6단계 사양 자동 추천</strong>: RAM·VRAM 기준 Gemma 4(<code>e2b/e4b/12b/26b</code>) 1클릭 설치·연결</li>
         <li><strong>로컬 멀티모달</strong>: Gemma 4 비전으로 스크린샷·이미지 첨부 분석 지원</li>
         <li><strong>짧게 답하기 &amp; 1회성 깊게 생각하기</strong>: 평소엔 빠르게, 복잡한 질문만 추론 ON · 대기 시 <code>[이전 응답 멈추고 바로 시작]</code></li>
-        <li><strong>완전 오프라인 실행</strong>: <code>127.0.0.1</code> 로컬 루프백에서 외부 전송 0 Bytes로 동작</li>
+        <li><strong>완전 오프라인 실행</strong>: 내 PC 내부 로컬 환경에서 외부 전송 0 Bytes로 동작</li>
       </ul>
     </article>
 
@@ -207,7 +207,7 @@
           </tr>
           <tr>
             <td><strong>실행 환경</strong></td>
-            <td>내 PC 로컬 AI (<code>127.0.0.1</code> · Ollama · Gemma 4)</td>
+            <td>내 PC 로컬 AI (Ollama · Gemma 4)</td>
             <td class="col-puzzli">내장 터미널 (PowerShell · Claude Code · Codex · agy)</td>
           </tr>
           <tr>
@@ -260,14 +260,14 @@
     <div>
       <span class="section-tag">로컬 격리 · 직통 보안</span>
       <h2 class="section-title">사내 문서는 로컬에만,<br />중계 서버는 0 Bytes</h2>
-      <p class="section-sub">로컬 AI와 사내·개인 문서 검색은 내 PC 루프백(<code>127.0.0.1</code>) 밖으로 나가지 않으며, 개발사 중계 서버를 일절 거치지 않습니다.</p>
+      <p class="section-sub">로컬 AI와 사내·개인 문서 검색은 내 PC 밖으로 나가지 않으며, 개발사 중계 서버를 일절 거치지 않습니다.</p>
     </div>
 
     <div class="arch-diagram-card" data-arch-card>
       <div class="arch-diagram-head">
         <div class="arch-status">
           <span class="status-dot" aria-hidden="true"></span>
-          <span data-arch-status>로컬 127.0.0.1 격리 · 중계 0</span>
+          <span data-arch-status>내 PC 로컬 격리 · 중계 0</span>
         </div>
         <button type="button" class="kill-test-btn" data-kill-btn>권한 회수 테스트</button>
       </div>
@@ -279,12 +279,12 @@
             <span class="arch-node-chip" data-cache-chip>사내 문서 클라우드 차단 활성</span>
           </div>
           <div class="arch-pipe">
-            <div class="arch-pipe-label" data-pipe-label>로컬 루프백 (127.0.0.1)</div>
+            <div class="arch-pipe-label" data-pipe-label>내 PC 내부 로컬 실행</div>
             <div class="arch-pipe-track"><div class="arch-pipe-pulse"></div></div>
           </div>
           <div class="arch-node">
             <div class="arch-node-title">Ollama · Gemma 4</div>
-            <div class="arch-node-sub">내 PC 루프백 127.0.0.1 로컬 실행</div>
+            <div class="arch-node-sub">내 PC 내부 로컬 실행</div>
             <span class="arch-node-chip">Local-First AI</span>
           </div>
         </div>

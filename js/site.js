@@ -349,7 +349,7 @@
         if (cacheChip) cacheChip.textContent = "메모리 캐시 0 B 파기";
       } else {
         btn.textContent = "권한 회수 테스트";
-        if (statusText) statusText.textContent = "로컬 127.0.0.1 격리 · 중계 0";
+        if (statusText) statusText.textContent = "내 PC 로컬 격리 · 중계 0";
         if (pipeLabel) pipeLabel.textContent = "로컬 루프백 / TLS 직통";
         if (cacheChip) cacheChip.textContent = "사내 문서 클라우드 차단 활성";
       }

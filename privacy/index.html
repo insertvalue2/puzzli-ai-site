@@ -108,7 +108,7 @@
 
     <h2>2. 100% 오프라인 로컬 AI 및 사내 문서 클라우드 격리</h2>
     <ul>
-      <li><strong>로컬 AI (Ollama · Gemma 4)</strong>: 모든 채팅, 이미지 분석, 브리핑, 스킬 닥터 연산이 사용자 PC 내부 루프백(<code>127.0.0.1</code>)에서만 처리되며 외부 네트워크로 전송되지 않습니다.</li>
+      <li><strong>로컬 AI (Ollama · Gemma 4)</strong>: 모든 채팅, 이미지 분석, 브리핑, 스킬 닥터 연산이 사용자 PC 내부 로컬 환경에서만 처리되며 외부 네트워크로 전송되지 않습니다.</li>
       <li><strong>사내·개인 문서 RAG 격리</strong>: 오피스 5종(<code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>) 및 <code>.html</code> 로컬 문서 검색은 로컬 AI 연결 시에만 작동하며, 클라우드 AI 모드에서는 외부 전송이 기술적으로 차단됩니다.</li>
     </ul>
 
