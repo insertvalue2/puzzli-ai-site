@@ -4135,11 +4135,23 @@ html[data-theme="dark"] .ed-inline-sticker {
   text-decoration: none;
 }
 
+.st-hero-head {
+  max-width: 880px;
+}
+
+.st-sub {
+  max-width: 840px;
+  word-break: keep-all;
+}
+
 .st-meta-cell a:hover {
   text-decoration: underline;
 }
 
 @media (max-width: 960px) {
+  .st-br {
+    display: none;
+  }
   .dl-panel-grid {
     grid-template-columns: 1fr;
   }
