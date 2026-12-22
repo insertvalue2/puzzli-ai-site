@@ -228,198 +228,390 @@
       </div>
     </div>
 
-    <!-- ==================== [01] CORE AI CAPABILITIES (2x2 BENTO WITH CRISP UI) ==================== -->
+    <!-- ==================== [01] CORE AI CAPABILITIES (INTUITIVE VISUAL BENTO) ==================== -->
     <section class="ed-section">
       <div class="container ed-split reveal">
         <aside class="ed-aside">
           <span class="ed-index">[01]</span>
           <h2 class="ed-aside-title">핵심 AI 엔진 · 작업 흐름</h2>
-          <p class="ed-aside-desc">로컬 LLM 추론, 문서 RAG 검색, AI CLI 멀티 터미널, 3줄 브리핑을 한 창에 통합했습니다.</p>
+          <p class="ed-aside-desc">질문·문서 검색, 분할 CLI 터미널, 폴더 브리핑, 사양별 로컬 AI를 한 화면에 담았습니다.</p>
         </aside>
 
         <div class="ed-bento">
+          <!-- CARD 01: Question -> Local Document Citation -->
           <article class="ed-bento-card">
             <span class="ed-bento-num">01 / LOCAL RAG · VISION</span>
-            <h3>내 PC에서 ChatGPT처럼 질문·문서 검색</h3>
-            <p>오피스 5종 사내 문서와 스크린샷을 내 PC에서 직접 파싱하고, 출처 파일과 근거 문단을 함께 제시합니다.</p>
-            <div class="ed-viz-box" aria-label="로컬 문서 RAG 출처 대조 예시">
+            <h3>질문하면 내 PC 문서에서 근거까지 찾기</h3>
+            <p>사내 오피스 5종과 스크린샷을 내 PC에서 직접 읽고, 답변과 출처 파일을 함께 보여줍니다.</p>
+            <div class="ed-viz-box" aria-label="질문에서 문서 출처 탐색 흐름">
               <div class="ed-viz-bar">
-                <span>LOCAL RAG · BM25 + 자모 보정</span>
+                <span>LOCAL RAG · 오피스 5종 스캔</span>
                 <span class="ed-viz-tag">외부 전송 0</span>
               </div>
               <div class="ed-viz-body">
+                <div class="ed-rag-q">
+                  <span>Q. 출장 식대 정산 기준 알려줘</span>
+                  <span class="ed-rag-q-badge">검색 완료</span>
+                </div>
                 <div class="ed-rag-pills">
                   <span class="ed-rag-pill">.hwpx</span>
                   <span class="ed-rag-pill">.pdf</span>
                   <span class="ed-rag-pill">.docx</span>
-                  <span class="ed-rag-pill">.xlsx</span>
+                  <span class="ed-rag-pill matched">.xlsx</span>
                   <span class="ed-rag-pill">.pptx</span>
                 </div>
                 <div class="ed-rag-hit">
                   <div class="ed-rag-hit-head">
-                    <span>출처 1 · 복지_경비규정.xlsx</span>
+                    <span>출처 · 복지_경비규정.xlsx (3행)</span>
                     <span>근거 일치</span>
                   </div>
-                  <p>야근 식대 및 출장 교통비는 법인카드 영수증 첨부 시 월말 정산에 자동 반영됩니다.</p>
+                  <p>법인카드 영수증 첨부 시 야근 식대·출장 교통비 월말 정산 반영</p>
                 </div>
               </div>
             </div>
           </article>
 
+          <!-- CARD 02: Split Multi-CLI Terminal -->
           <article class="ed-bento-card">
-            <span class="ed-bento-num">02 / AI CLI · TERMINAL</span>
-            <h3>Claude Code · Codex 멀티 터미널</h3>
-            <p>프로젝트마다 새 창을 띄울 필요 없이 PowerShell·Claude Code·Codex·Antigravity를 탭과 분할로 그대로 실행합니다.</p>
-            <div class="ed-viz-term" aria-label="AI CLI 멀티 터미널 화면 예시">
+            <span class="ed-bento-num">02 / AI CLI · SPLIT TERMINAL</span>
+            <h3>Claude Code · Codex 분할 멀티 터미널</h3>
+            <p>여러 프로젝트의 Claude Code · Codex · Antigravity · PowerShell을 한 창에서 분할 실행합니다.</p>
+            <div class="ed-viz-term" aria-label="분할 AI CLI 멀티 터미널 예시">
               <div class="ed-viz-term-tabs">
-                <span class="ed-viz-term-tab active">Claude Code</span>
-                <span class="ed-viz-term-tab">Codex</span>
+                <span class="ed-viz-term-tab active">puzzli</span>
+                <span class="ed-viz-term-tab">api-server</span>
                 <span class="ed-viz-term-tab">PowerShell</span>
-                <span class="ed-viz-term-tab waiting">● 입력 대기</span>
+                <span class="ed-viz-term-tab waiting">2분할 활성</span>
               </div>
-              <div class="ed-viz-term-code">
-                <div><span class="t-dim">~/puzzli (main)</span> <span class="t-acc">$ claude</span></div>
-                <div><span class="t-ok">✓</span> 3개 변경 파일 분석 완료 · 회귀 테스트 통과</div>
-                <div><span class="t-dim">?</span> 다음 단계로 PR 체크리스트를 생성할까요? <span class="ed-typing-cursor"></span></div>
+              <div class="ed-viz-term-split">
+                <div class="ed-viz-term-pane">
+                  <div class="ed-viz-pane-head">
+                    <span>Claude Code</span>
+                    <span class="ed-viz-pane-badge done">✓ 완료</span>
+                  </div>
+                  <div><span class="t-dim">$</span> <span class="t-acc">claude</span></div>
+                  <div><span class="t-ok">✓</span> 3개 파일 수정 완료</div>
+                  <div><span class="t-ok">✓</span> 회귀 테스트 통과</div>
+                </div>
+                <div class="ed-viz-term-pane">
+                  <div class="ed-viz-pane-head">
+                    <span>Codex</span>
+                    <span class="ed-viz-pane-badge wait">● 입력 대기</span>
+                  </div>
+                  <div><span class="t-dim">$</span> <span class="t-acc">codex</span></div>
+                  <div>변경 diff 검토 완료</div>
+                  <div><span class="t-dim">?</span> 적용할까요?<span class="ed-typing-cursor"></span></div>
+                </div>
               </div>
             </div>
           </article>
 
+          <!-- CARD 03: Folder Change -> 3-Line Briefing -> Copy Handoff -->
           <article class="ed-bento-card">
             <span class="ed-bento-num">03 / AI BRIEFING · HANDOFF</span>
-            <h3>며칠 전 작업도 이어가는 3줄 브리핑</h3>
-            <p>폴더별 변경 감지와 AI 3줄 요약으로 멈췄던 지점을 바로 파악하고, 다른 AI에 넘길 작업 지시서를 복사합니다.</p>
-            <div class="ed-viz-box" aria-label="AI 3줄 브리핑 요약 예시">
+            <h3>며칠 전 작업도 3줄 브리핑으로 바로 복귀</h3>
+            <p>변경된 폴더를 감지해 어제 한 일과 오늘 첫 할 일을 정리하고, 다른 AI에 넘길 지시서를 복사합니다.</p>
+            <div class="ed-viz-box" aria-label="폴더별 3줄 브리핑 및 지시서 복사 예시">
               <div class="ed-viz-bar">
-                <span>AI BRIEFING · 변경 감지됨</span>
-                <span class="ed-viz-tag">3줄 요약</span>
+                <span>📁 사내 정산 웹앱 · 3일 전 작업</span>
+                <span class="ed-viz-tag">변경 3건 감지</span>
               </div>
               <div class="ed-viz-body">
                 <ul class="ed-brief-list">
-                  <li><strong>지금 어디까지</strong><span>로그인 오류 처리 및 변경 파일 3건 정리 완료</span></li>
-                  <li><strong>남은 상태</strong><span>미커밋 3건 · 토큰 만료 안내 문구 검수 대기</span></li>
-                  <li><strong>다음 한 가지</strong><span>안내 문구 확인 후 로컬 회귀 테스트 실행</span></li>
+                  <li><strong>어제 한 일</strong><span>로그인 오류 처리 및 변경 파일 3건 정리</span></li>
+                  <li><strong>오늘 첫 할 일</strong><span>토큰 만료 문구 확인 후 로컬 테스트 실행</span></li>
                 </ul>
                 <div class="ed-brief-foot">
-                  <span>Git + 직접 기록 메모 통합</span>
-                  <span class="ed-brief-btn">작업 지시서 복사</span>
+                  <span>Git 상태 + 직접 기록 메모 통합</span>
+                  <button type="button" class="ed-brief-btn" data-mini-copy>작업 지시서 복사</button>
                 </div>
               </div>
             </div>
           </article>
 
+          <!-- CARD 04: Hardware Auto-Detect & Model Match -->
           <article class="ed-bento-card">
             <span class="ed-bento-num">04 / LOCAL LLM ENGINE</span>
-            <h3>PC 사양에 맞춘 로컬 AI 자동 연결</h3>
-            <p>RAM과 VRAM을 감지해 내 PC에 맞는 Gemma 4 모델을 원클릭으로 연결하고, 필요할 때만 깊게 생각합니다.</p>
-            <ul class="ed-bento-facts">
-              <li><span>RAM 16GB 이상</span><span>Gemma 4 e2b / e4b</span></li>
-              <li><span>VRAM 8~24GB+</span><span>Gemma 4 e4b / 12b / 26b</span></li>
-              <li><span>추론 제어</span><span>짧게 답하기 · ✨ 깊게 생각하기</span></li>
-              <li><span>AI 미설치 PC</span><span>폴더 · 브리핑 · CLI 즉시 시작</span></li>
-            </ul>
+            <h3>내 PC 사양을 감지해 최적 로컬 AI 연결</h3>
+            <p>RAM과 GPU를 자동으로 판별해 가장 쾌적한 Gemma 4 모델을 원클릭으로 설치·연결합니다.</p>
+            <div class="ed-viz-box" aria-label="PC 사양별 로컬 AI 자동 추천 미터">
+              <div class="ed-viz-bar">
+                <span>HARDWARE AUTO-DETECT</span>
+                <span class="ed-viz-tag">원클릭 설치</span>
+              </div>
+              <div class="ed-viz-body">
+                <div class="ed-hw-tiers">
+                  <div class="ed-hw-row">
+                    <div class="ed-hw-top">
+                      <span class="ed-hw-spec">CPU · RAM 16GB+</span>
+                      <span class="ed-hw-model">gemma4:e2b</span>
+                    </div>
+                    <div class="ed-hw-track"><div class="ed-hw-fill" style="width:45%;"></div></div>
+                  </div>
+                  <div class="ed-hw-row recommended">
+                    <div class="ed-hw-top">
+                      <span class="ed-hw-spec">GPU · VRAM 8~12GB</span>
+                      <span class="ed-hw-model">★ gemma4:e4b / 12b</span>
+                    </div>
+                    <div class="ed-hw-track"><div class="ed-hw-fill" style="width:78%;"></div></div>
+                  </div>
+                  <div class="ed-hw-row">
+                    <div class="ed-hw-top">
+                      <span class="ed-hw-spec">GPU · VRAM 24GB+</span>
+                      <span class="ed-hw-model">gemma4:26b</span>
+                    </div>
+                    <div class="ed-hw-track"><div class="ed-hw-fill" style="width:100%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== [02] WHAT PUZZLI DOESN'T DO ==================== -->
+    <!-- ==================== [02] WHAT PUZZLI DOESN'T DO (MOTION SVG + SHORT COPY) ==================== -->
     <section class="ed-section">
       <div class="container ed-split reveal">
         <aside class="ed-aside">
           <span class="ed-index">[02]</span>
           <h2 class="ed-aside-title">Puzzli가 하지 않는 것</h2>
-          <p class="ed-aside-desc">무엇을 해주는지보다 무엇을 건드리지 않는지가 도구의 신뢰를 결정합니다.</p>
+          <p class="ed-aside-desc">무엇을 건드리지 않는지가 도구의 신뢰를 만듭니다.</p>
         </aside>
 
         <div class="ed-principles">
+          <!-- Principle 01: Zero Relay Motion SVG -->
           <article class="ed-principle-item">
-            <span class="ed-p-num">원칙 01</span>
-            <h3>개발사 서버로 대화나 문서를 중계하지 않습니다</h3>
-            <p>사내·개인 문서 색인과 로컬 AI 채팅은 모두 내 PC 내부에서만 처리되며, Puzzlix 중계 서버를 거치지 않습니다.</p>
+            <div class="ed-p-stage" aria-hidden="true">
+              <svg viewBox="0 0 260 116" fill="none">
+                <rect x="18" y="22" width="106" height="72" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.4" />
+                <text x="71" y="42" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="700">YOUR PC</text>
+                <rect x="36" y="52" width="70" height="28" rx="14" stroke="var(--accent)" stroke-width="1.5" class="svg-flow-dash" />
+                <circle cx="71" cy="66" r="4" fill="var(--accent)" class="svg-node-pulse" />
+
+                <line x1="124" y1="58" x2="152" y2="58" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <line x1="168" y1="58" x2="192" y2="58" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="160" cy="58" r="12" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+                <path d="M155 53 L165 63 M165 53 L155 63" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" />
+
+                <rect x="192" y="34" width="52" height="48" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="3 3" />
+                <text x="218" y="55" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9">CLOUD</text>
+                <text x="218" y="69" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9" font-weight="700">0 B</text>
+              </svg>
+            </div>
+            <div class="ed-p-head">
+              <span class="ed-p-num" style="margin:0;">원칙 01</span>
+              <span class="ed-p-kpi">중계 0 Bytes</span>
+            </div>
+            <h3>외부 서버로 중계하지 않습니다</h3>
+            <p>사내 문서와 대화는 내 PC 안에서만 순환합니다.</p>
           </article>
 
+          <!-- Principle 02: Read-Only Lock Scan Motion SVG -->
           <article class="ed-principle-item">
-            <span class="ed-p-num">원칙 02</span>
-            <h3>승인 없이 원본 문서나 코드를 수정하지 않습니다</h3>
-            <p>문서 분석과 스킬·규칙 진단은 읽기 전용으로 동작합니다. 사용자가 직접 저장하거나 실행한 작업만 반영됩니다.</p>
+            <div class="ed-p-stage" aria-hidden="true">
+              <svg viewBox="0 0 260 116" fill="none">
+                <rect x="52" y="18" width="76" height="80" rx="7" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.3" />
+                <line x1="66" y1="38" x2="114" y2="38" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round" />
+                <line x1="66" y1="52" x2="106" y2="52" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round" />
+                <line x1="66" y1="66" x2="112" y2="66" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round" />
+                <line x1="66" y1="80" x2="96" y2="80" stroke="var(--line-strong)" stroke-width="2" stroke-linecap="round" />
+                <rect x="46" y="30" width="88" height="3" rx="1.5" fill="var(--accent)" class="svg-scan-beam" />
+
+                <rect x="148" y="34" width="76" height="48" rx="8" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3" />
+                <rect x="177" y="52" width="18" height="14" rx="3" fill="var(--accent)" />
+                <path d="M181 52 V48 A5 5 0 0 1 191 48 V52" stroke="var(--accent)" stroke-width="1.8" fill="none" />
+                <text x="186" y="76" text-anchor="middle" fill="var(--cobalt-text)" font-family="var(--font-mono)" font-size="8.5" font-weight="700">READ ONLY</text>
+              </svg>
+            </div>
+            <div class="ed-p-head">
+              <span class="ed-p-num" style="margin:0;">원칙 02</span>
+              <span class="ed-p-kpi">원본 수정 0건</span>
+            </div>
+            <h3>원본 파일을 임의로 고치지 않습니다</h3>
+            <p>모든 분석은 읽기 전용 · 직접 저장할 때만 반영됩니다.</p>
           </article>
 
+          <!-- Principle 03: Works Without AI Motion SVG -->
           <article class="ed-principle-item">
-            <span class="ed-p-num">원칙 03</span>
-            <h3>AI를 설치하지 않아도 폴더와 터미널을 막지 않습니다</h3>
-            <p>로컬 모델 설치를 미루거나 건너뛰어도 Code 탭의 프로젝트 관리, 브리핑 보드, CLI 터미널을 즉시 사용할 수 있습니다.</p>
+            <div class="ed-p-stage" aria-hidden="true">
+              <svg viewBox="0 0 260 116" fill="none">
+                <rect x="20" y="32" width="84" height="52" rx="8" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="3 3" />
+                <text x="62" y="51" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="9.5">로컬 AI</text>
+                <rect x="44" y="60" width="36" height="16" rx="8" fill="var(--line-strong)" />
+                <circle cx="52" cy="68" r="5" fill="var(--surface)" />
+                <text x="69" y="71" text-anchor="middle" fill="var(--ink-muted)" font-family="var(--font-mono)" font-size="7.5" font-weight="700">OFF</text>
+
+                <path d="M104 58 H128" stroke="var(--line-strong)" stroke-width="1.4" />
+                <rect x="128" y="22" width="112" height="30" rx="6" fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.3" />
+                <circle cx="142" cy="37" r="4" fill="var(--emerald)" class="svg-node-pulse" />
+                <text x="154" y="40" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="600">폴더 · 브리핑</text>
+
+                <rect x="128" y="64" width="112" height="30" rx="6" fill="var(--surface)" stroke="var(--emerald)" stroke-width="1.3" />
+                <circle cx="142" cy="79" r="4" fill="var(--emerald)" class="svg-node-pulse" />
+                <text x="154" y="82" fill="var(--ink)" font-family="var(--font-mono)" font-size="10" font-weight="600">CLI 터미널</text>
+              </svg>
+            </div>
+            <div class="ed-p-head">
+              <span class="ed-p-num" style="margin:0;">원칙 03</span>
+              <span class="ed-p-kpi">즉시 시작</span>
+            </div>
+            <h3>AI 없이도 폴더·터미널을 막지 않습니다</h3>
+            <p>모델 설치를 건너뛰어도 Code 탭을 바로 씁니다.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ==================== [03] STATIC BLUEPRINT DATA BOUNDARY ==================== -->
+    <!-- ==================== [03] TRUE CAD ENGINEERING BLUEPRINT ==================== -->
     <section class="ed-section">
       <div class="container ed-split reveal">
         <aside class="ed-aside">
           <span class="ed-index">[03]</span>
           <h2 class="ed-aside-title">데이터 경계 도면</h2>
-          <p class="ed-aside-desc">로컬 문서·로컬 AI 영역과 사용자가 직접 여는 터미널 영역을 구조적으로 분리했습니다.</p>
+          <p class="ed-aside-desc">사내 문서·로컬 AI 구역과 외부 네트워크 사이의 물리적 차단 구조입니다.</p>
         </aside>
 
-        <div class="ed-blueprint" aria-label="Puzzli 데이터 경계 도면">
-          <div class="ed-bp-head">
-            <span>ARCHITECTURE · LOCAL-FIRST BOUNDARY</span>
-            <span class="ed-bp-tag">RELAY SERVER: NONE</span>
+        <div class="ed-cad-wrap" aria-label="Puzzli 오프라인 로컬 데이터 경계 엔지니어링 도면">
+          <div class="ed-cad-head">
+            <span class="ed-cad-title">
+              <span class="ed-ai-dot" aria-hidden="true"></span>
+              DWG PZ-07 · LOCAL-FIRST SECURITY BOUNDARY
+            </span>
+            <span class="ed-cad-meta">
+              <span>SCALE 1:1</span>
+              <span>·</span>
+              <span class="cad-accent">AIR-GAP READY · RELAY 0B</span>
+            </span>
           </div>
 
-          <div class="ed-bp-body">
-            <div class="ed-bp-lane">
-              <div class="ed-bp-lane-label">
-                <span>LANE A · 로컬 AI 및 사내·개인 문서 영역</span>
-                <span>내 PC 내부 전용</span>
-              </div>
-              <div class="ed-bp-row">
-                <div class="ed-bp-node">
-                  <strong>승인된 로컬 폴더</strong>
-                  <span>HWPX · PDF · DOCX · XLSX · PPTX</span>
-                </div>
-                <div class="ed-bp-arrow" aria-hidden="true">→</div>
-                <div class="ed-bp-node">
-                  <strong>Rust 로컬 엔진</strong>
-                  <span>읽기 전용 · .env / 비밀키 자동 제외</span>
-                </div>
-                <div class="ed-bp-arrow" aria-hidden="true">→</div>
-                <div class="ed-bp-node">
-                  <strong>Ollama · Gemma 4</strong>
-                  <span>내 PC 로컬 추론 · 출처 대조</span>
-                </div>
-              </div>
-            </div>
+          <div class="ed-cad-canvas">
+            <svg class="ed-cad-svg" viewBox="0 0 860 360" fill="none" role="img" aria-label="내 PC 내부 오프라인 구역과 외부 네트워크 차단 방화벽을 나타내는 데이터 경계 도면">
+              <!-- Corner CAD registration crosshairs -->
+              <g stroke="rgba(229,131,96,0.45)" stroke-width="1">
+                <path d="M6 10 H14 M10 6 V14" />
+                <path d="M846 10 H854 M850 6 V14" />
+                <path d="M6 350 H14 M10 346 V354" />
+                <path d="M846 350 H854 M850 346 V354" />
+              </g>
 
-            <div class="ed-bp-lane">
-              <div class="ed-bp-lane-label">
-                <span>LANE B · 개발자 프로젝트 및 내장 터미널 영역</span>
-                <span>사용자 직접 제어</span>
-              </div>
-              <div class="ed-bp-row">
-                <div class="ed-bp-node">
-                  <strong>Git · 일반 작업 폴더</strong>
-                  <span>변경 감지 · 직접 기록 메모</span>
-                </div>
-                <div class="ed-bp-arrow" aria-hidden="true">→</div>
-                <div class="ed-bp-node">
-                  <strong>브리핑 보드 · 지시서</strong>
-                  <span>수동 브리핑 · MD 편집 · 복사</span>
-                </div>
-                <div class="ed-bp-arrow" aria-hidden="true">→</div>
-                <div class="ed-bp-node">
-                  <strong>내장 멀티 터미널</strong>
-                  <span>PowerShell · Claude Code · Codex</span>
-                </div>
-              </div>
-            </div>
+              <!-- ZONE 01: INSIDE WINDOWS PC -->
+              <rect x="18" y="20" width="554" height="320" rx="8" fill="rgba(255,248,242,0.025)" stroke="rgba(229,131,96,0.55)" stroke-width="1.2" />
+              <rect x="30" y="10" width="290" height="20" rx="3" fill="#141110" />
+              <text x="38" y="24" fill="#e58360" font-family="var(--font-mono)" font-size="11" font-weight="700">ZONE 01 · INSIDE YOUR WINDOWS PC</text>
+              <text x="556" y="38" text-anchor="end" fill="#8f847c" font-family="var(--font-mono)" font-size="10">OFFLINE SAFE BOUNDARY</text>
 
-            <div class="ed-bp-footer">
-              <span><strong>Puzzlix 개발사 중계 서버</strong> — 대화 내용·사내 문서·자격 증명 미수집</span>
-              <span class="ed-bp-zero">외부 중계 0 Bytes</span>
+              <!-- TRACK A: LOCAL DOCUMENTS & LLM -->
+              <text x="36" y="64" fill="#cfc6be" font-family="var(--font-mono)" font-size="10.5" font-weight="600">LANE A · 오프라인 문서 &amp; 로컬 AI 파이프라인</text>
+
+              <!-- Node A1: Local Docs -->
+              <rect x="36" y="76" width="136" height="76" rx="6" fill="#1d1816" stroke="rgba(255,244,236,0.22)" stroke-width="1.2" />
+              <text x="48" y="99" fill="#f6f2ec" font-family="var(--font-sans)" font-size="12.5" font-weight="700">승인된 로컬 폴더</text>
+              <text x="48" y="118" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">HWPX · PDF · DOCX</text>
+              <text x="48" y="133" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">XLSX · PPTX · HTML</text>
+
+              <!-- Animated Flow A1 -> Filter -->
+              <path d="M172 114 H204" stroke="#e58360" stroke-width="1.8" class="svg-flow-dash" />
+
+              <!-- Filter Gate -->
+              <rect x="204" y="84" width="80" height="60" rx="6" fill="rgba(229,131,96,0.12)" stroke="#e58360" stroke-width="1.2" stroke-dasharray="3 2" />
+              <text x="244" y="106" text-anchor="middle" fill="#e58360" font-family="var(--font-mono)" font-size="9.5" font-weight="700">FILTER</text>
+              <text x="244" y="122" text-anchor="middle" fill="#f0c7b6" font-family="var(--font-mono)" font-size="9">.env · 비밀키</text>
+              <text x="244" y="135" text-anchor="middle" fill="#f0c7b6" font-family="var(--font-mono)" font-size="9">자동 제외</text>
+
+              <!-- Animated Flow Filter -> Rust Engine -->
+              <path d="M284 114 H314" stroke="#e58360" stroke-width="1.8" class="svg-flow-dash" />
+
+              <!-- Node A2: Rust Engine -->
+              <rect x="314" y="76" width="108" height="76" rx="6" fill="#1d1816" stroke="rgba(255,244,236,0.22)" stroke-width="1.2" />
+              <text x="325" y="99" fill="#f6f2ec" font-family="var(--font-sans)" font-size="12" font-weight="700">Rust 엔진</text>
+              <text x="325" y="118" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">읽기 전용 파서</text>
+              <text x="325" y="133" fill="#6fcf97" font-family="var(--font-mono)" font-size="9.5">원본 수정 0건</text>
+
+              <!-- Animated Flow Rust <-> Ollama -->
+              <path d="M422 114 H444" stroke="#e58360" stroke-width="1.8" class="svg-flow-dash" />
+
+              <!-- Node A3: Ollama Gemma 4 -->
+              <rect x="444" y="76" width="116" height="76" rx="6" fill="#231915" stroke="#e58360" stroke-width="1.4" />
+              <text x="454" y="99" fill="#f6f2ec" font-family="var(--font-sans)" font-size="11.2" font-weight="700">Ollama · Gemma 4</text>
+              <text x="454" y="118" fill="#f0a285" font-family="var(--font-mono)" font-size="9.5">오프라인 추론</text>
+              <text x="454" y="133" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">출처·근거 대조</text>
+
+              <!-- Horizontal Isolation Divider between Lane A and Lane B -->
+              <line x1="36" y1="178" x2="558" y2="178" stroke="rgba(255,244,236,0.16)" stroke-width="1" stroke-dasharray="4 4" />
+              <rect x="195" y="168" width="204" height="19" rx="3" fill="#141110" />
+              <text x="297" y="181" text-anchor="middle" fill="#8f847c" font-family="var(--font-mono)" font-size="9.5">▲ 사내 문서 · 터미널 경로 엄격 분리 ▼</text>
+
+              <!-- TRACK B: GIT & MULTI TERMINAL -->
+              <text x="36" y="210" fill="#cfc6be" font-family="var(--font-mono)" font-size="10.5" font-weight="600">LANE B · 프로젝트 폴더 &amp; 내장 멀티 터미널 (사용자 직접 제어)</text>
+
+              <!-- Node B1: Git Folder -->
+              <rect x="36" y="222" width="136" height="76" rx="6" fill="#1d1816" stroke="rgba(255,244,236,0.22)" stroke-width="1.2" />
+              <text x="48" y="245" fill="#f6f2ec" font-family="var(--font-sans)" font-size="12.5" font-weight="700">Git · 작업 폴더</text>
+              <text x="48" y="264" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">파일 변경 감지</text>
+              <text x="48" y="279" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">직접 기록 메모</text>
+
+              <path d="M172 260 H208" stroke="#9e938a" stroke-width="1.5" class="svg-flow-dash-slow" />
+
+              <!-- Node B2: Briefing Board -->
+              <rect x="208" y="222" width="152" height="76" rx="6" fill="#1d1816" stroke="rgba(255,244,236,0.22)" stroke-width="1.2" />
+              <text x="220" y="245" fill="#f6f2ec" font-family="var(--font-sans)" font-size="12.5" font-weight="700">브리핑 보드 · 지시서</text>
+              <text x="220" y="264" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">수동 3줄 요약 · .md 편집</text>
+              <text x="220" y="279" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">원클릭 지시서 복사</text>
+
+              <path d="M360 260 H396" stroke="#9e938a" stroke-width="1.5" class="svg-flow-dash-slow" />
+
+              <!-- Node B3: Multi CLI Terminal -->
+              <rect x="396" y="222" width="164" height="76" rx="6" fill="#1d1816" stroke="rgba(255,244,236,0.34)" stroke-width="1.2" />
+              <text x="408" y="245" fill="#f6f2ec" font-family="var(--font-sans)" font-size="12.5" font-weight="700">내장 멀티 터미널</text>
+              <text x="408" y="264" fill="#e58360" font-family="var(--font-mono)" font-size="9.5">Claude Code · Codex</text>
+              <text x="408" y="279" fill="#a89e96" font-family="var(--font-mono)" font-size="9.5">Antigravity · PowerShell</text>
+
+              <!-- CENTRAL FIREWALL / AIR-GAP BARRIER -->
+              <line x1="600" y1="20" x2="600" y2="340" stroke="#e58360" stroke-width="1.5" stroke-dasharray="6 4" />
+              <line x1="606" y1="20" x2="606" y2="340" stroke="rgba(229,131,96,0.35)" stroke-width="1" />
+              <rect x="577" y="160" width="52" height="22" rx="4" fill="#2b1913" stroke="#e58360" stroke-width="1.2" />
+              <text x="603" y="175" text-anchor="middle" fill="#e58360" font-family="var(--font-mono)" font-size="9" font-weight="700">AIR-GAP</text>
+
+              <!-- ZONE 02: OUTSIDE / EXTERNAL NETWORK -->
+              <rect x="632" y="20" width="210" height="320" rx="8" fill="rgba(0,0,0,0.35)" stroke="rgba(255,244,236,0.12)" stroke-dasharray="4 4" />
+              <rect x="644" y="10" width="154" height="20" rx="3" fill="#141110" />
+              <text x="652" y="24" fill="#8f847c" font-family="var(--font-mono)" font-size="10.5" font-weight="700">ZONE 02 · EXTERNAL</text>
+
+              <!-- BLOCKED LINE TO PUZZLIX SERVER -->
+              <line x1="560" y1="114" x2="589" y2="114" stroke="rgba(224,108,108,0.5)" stroke-width="1.4" stroke-dasharray="3 3" />
+              <line x1="617" y1="114" x2="648" y2="114" stroke="rgba(224,108,108,0.5)" stroke-width="1.4" stroke-dasharray="3 3" />
+              <circle cx="603" cy="114" r="13" fill="#2b1515" stroke="#e06c6c" stroke-width="1.6" />
+              <path d="M598 109 L608 119 M608 109 L598 119" stroke="#e06c6c" stroke-width="1.8" stroke-linecap="round" />
+              <rect x="577" y="131" width="52" height="15" rx="3" fill="#141110" />
+              <text x="603" y="142" text-anchor="middle" fill="#e06c6c" font-family="var(--font-mono)" font-size="9.5" font-weight="700">0 BYTES</text>
+
+              <!-- External Node 1: Puzzlix Server (Disconnected) -->
+              <rect x="648" y="76" width="178" height="76" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(224,108,108,0.45)" stroke-dasharray="4 3" />
+              <text x="660" y="99" fill="#c7bdb5" font-family="var(--font-sans)" font-size="12" font-weight="700">Puzzlix 개발사 서버</text>
+              <text x="660" y="118" fill="#e06c6c" font-family="var(--font-mono)" font-size="9.5">연결 없음 (중계 0)</text>
+              <text x="660" y="133" fill="#8f847c" font-family="var(--font-mono)" font-size="9.5">문서·대화·키 미수집</text>
+
+              <!-- OPTIONAL USER-CONTROLLED CLI CONNECTION -->
+              <line x1="560" y1="260" x2="648" y2="260" stroke="#7c736c" stroke-width="1.4" stroke-dasharray="3 4" />
+              <rect x="575" y="239" width="56" height="15" rx="3" fill="#141110" />
+              <text x="603" y="250" text-anchor="middle" fill="#b5aaa1" font-family="var(--font-mono)" font-size="8.5">직접 실행 시</text>
+
+              <!-- External Node 2: Optional External CLI -->
+              <rect x="648" y="222" width="178" height="76" rx="6" fill="rgba(255,255,255,0.02)" stroke="rgba(255,244,236,0.16)" stroke-dasharray="4 3" />
+              <text x="660" y="245" fill="#cfc6be" font-family="var(--font-sans)" font-size="12" font-weight="700">외부 CLI 도구</text>
+              <text x="660" y="264" fill="#9e938a" font-family="var(--font-mono)" font-size="9.5">사용자가 터미널에서</text>
+              <text x="660" y="279" fill="#9e938a" font-family="var(--font-mono)" font-size="9.5">명시 실행할 때만 연결</text>
+            </svg>
+          </div>
+
+          <div class="ed-cad-legend">
+            <div class="ed-cad-legend-items">
+              <span class="ed-cad-leg"><span class="ed-cad-swatch" style="background:#e58360;"></span>내 PC 오프라인 경로</span>
+              <span class="ed-cad-leg"><span class="ed-cad-swatch" style="background:#e06c6c;"></span>개발사 서버 완전 단절</span>
+              <span class="ed-cad-leg"><span class="ed-cad-swatch" style="background:#7c736c;"></span>사용자 선택 CLI 연결</span>
             </div>
+            <span style="color:#e58360; font-weight:600;">Puzzlix Relay Server: 0 Bytes</span>
           </div>
         </div>
       </div>

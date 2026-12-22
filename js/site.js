@@ -146,6 +146,27 @@
     const liveChat = document.getElementById("puzzli-live-chat");
     if (liveChat) initLiveChatDemo(liveChat);
 
+    /* 10-C. Bento Mini Handoff Copy Feedback */
+    document.querySelectorAll("[data-mini-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const sample = "[Puzzli 브리핑]\n- 어제 한 일: 로그인 오류 처리 및 변경 파일 3건 정리\n- 오늘 첫 할 일: 토큰 만료 문구 확인 후 로컬 테스트 실행";
+        const done = () => {
+          const prev = btn.textContent;
+          btn.textContent = "✓ 복사됨";
+          btn.classList.add("copied");
+          setTimeout(() => {
+            btn.textContent = prev;
+            btn.classList.remove("copied");
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sample).then(done).catch(done);
+        } else {
+          done();
+        }
+      });
+    });
+
     /* 11. Click-to-Zoom Screenshot Lightbox */
     const zoomables = Array.from(document.querySelectorAll("[data-lightbox-src]"));
     if (zoomables.length) {
