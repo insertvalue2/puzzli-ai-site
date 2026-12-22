@@ -617,11 +617,98 @@
       </div>
     </section>
 
-    <!-- ==================== [04] 3-STEP START ==================== -->
-    <section class="ed-section">
+    <!-- ==================== [04] CORE ARCHITECTURE ==================== -->
+    <section class="ed-section" id="core-architecture">
       <div class="container ed-split reveal">
         <aside class="ed-aside">
           <span class="ed-index">[04]</span>
+          <h2 class="ed-aside-title">Core Architecture</h2>
+          <p class="ed-aside-desc">Electron의 무거움과 클라우드 종속을 덜어낸 Rust 네이티브 개발자 워크벤치</p>
+        </aside>
+
+        <div class="ed-arch-grid">
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">01</span>
+              <h3>Native Rust + Tauri v2 Core</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Rust</span>
+              <span class="ed-tech-tag">Tauri v2</span>
+              <span class="ed-tech-tag">React</span>
+              <span class="ed-tech-tag">TypeScript</span>
+              <span class="ed-tech-tag">SQLite</span>
+            </div>
+            <p class="ed-arch-body">Chromium을 통째로 묶는 대신 Rust 백엔드와 OS 네이티브 WebView2를 결합해 메모리 점유와 초기 기동 시간을 최소화했습니다. 프로젝트 상태·대화 이력·규칙 진단 데이터는 로컬 SQLite에 저장해 외부 서버 없이 즉시 탐색·복원됩니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">02</span>
+              <h3>Hybrid Local &amp; Cloud AI Runtime</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Ollama</span>
+              <span class="ed-tech-tag">Native Streaming API</span>
+              <span class="ed-tech-tag">Cloud Model Switching</span>
+              <span class="ed-tech-tag">Hardware-Aware Preset</span>
+            </div>
+            <p class="ed-arch-body">로컬 런타임(Ollama) 네이티브 스트리밍과 대규모 클라우드 모델을 단일 추상화 계층에서 전환할 수 있습니다. RAM·VRAM 사양을 감지해 과도한 메모리 점유를 피하는 기본 프로파일을 제안하며, 필요 시 원클릭으로 클라우드 모델로 전환합니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">03</span>
+              <h3>AST-Based Code Structure Engine</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Tree-sitter</span>
+              <span class="ed-tech-tag">Multi-Language AST</span>
+              <span class="ed-tech-tag">Repository Indexing</span>
+              <span class="ed-tech-tag">Context Budgeting</span>
+            </div>
+            <p class="ed-arch-body">코드를 단순 문자열로 자르지 않고 Tree-sitter AST로 선언부·심볼 구조를 파싱해 프로젝트 지도를 빠르게 구성합니다. 제한된 로컬 문맥 환경에서도 불필요한 보일러플레이트를 줄이고 핵심 코드 맥락에 집중하도록 설계했습니다.</p>
+          </article>
+
+          <article class="ed-arch-card">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">04</span>
+              <h3>Isolated Multi-CLI PTY Workspace</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Native PTY</span>
+              <span class="ed-tech-tag">xterm.js</span>
+              <span class="ed-tech-tag">TrueColor &amp; Korean IME</span>
+              <span class="ed-tech-tag">Git Integration</span>
+            </div>
+            <p class="ed-arch-body">PowerShell, Claude Code, Codex 등 여러 CLI 세션을 프로젝트별 독립 PTY 프로세스로 격리해 실행·전환합니다. TrueColor 출력과 한글 IME 입력 조합을 안정적으로 지원하며, Git 상태·문서 브리핑과 터미널을 한 창에 연결합니다.</p>
+          </article>
+
+          <article class="ed-arch-card span-2">
+            <div class="ed-arch-head">
+              <span class="ed-arch-num">05</span>
+              <h3>Offline-First &amp; Local Security Boundary</h3>
+            </div>
+            <div class="ed-tech-tags">
+              <span class="ed-tech-tag">Loopback-Only Mode</span>
+              <span class="ed-tech-tag">OS Keychain</span>
+              <span class="ed-tech-tag">Path Sandboxing</span>
+              <span class="ed-tech-tag">Human-in-the-Loop</span>
+            </div>
+            <div class="ed-arch-cols">
+              <p class="ed-arch-body">오프라인 모드 활성화 시 로컬 루프백을 제외한 외부 네트워크 경로를 차단해 폐쇄망 환경에서도 안심하고 실행할 수 있습니다.</p>
+              <p class="ed-arch-body">API 키는 평문 파일이 아닌 OS 키체인에 보관하며, 파일 쓰기·명령 실행·외부 전송 권한을 엄격히 분리해 사용자 승인 하에만 동작합니다.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== [05] 3-STEP START ==================== -->
+    <section class="ed-section">
+      <div class="container ed-split reveal">
+        <aside class="ed-aside">
+          <span class="ed-index">[05]</span>
           <h2 class="ed-aside-title">시작하는 방법</h2>
           <p class="ed-aside-desc">복잡한 환경 설정 없이 설치 직후 바로 기존 폴더를 열 수 있습니다.</p>
         </aside>
