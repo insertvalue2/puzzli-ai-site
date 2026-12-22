@@ -39,11 +39,6 @@
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "ProductivityApplication",
     "softwareVersion": "v0.7.0",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "KRW"
-    },
     "publisher": {
       "@type": "Organization",
       "name": "Puzzlix",
@@ -119,14 +114,14 @@
 
     <h2>3. 기기 내 로컬 저장</h2>
     <ul>
-      <li><strong>API 키</strong>: 클라우드 AI(K-EXAONE)를 선택해 입력한 API 키는 Windows 자격 증명 관리자 등 OS 보안 저장소에만 암호화 보관되며, 설정에서 언제든 삭제할 수 있습니다.</li>
+      <li><strong>보안 자격 증명</strong>: 사용자가 설정에서 직접 등록한 자격 증명은 Windows 자격 증명 관리자 등 OS 보안 저장소에만 암호화 보관되며, 언제든 삭제할 수 있습니다.</li>
       <li><strong>대화·브리핑·설정</strong>: 사용자 PC 로컬 SQLite 데이터베이스에만 저장됩니다. 임시 대화는 종료 시 즉시 삭제됩니다.</li>
     </ul>
 
-    <h2>4. 선택형 외부 AI 직통 통신 (K-EXAONE 2.5)</h2>
+    <h2>4. 내장 터미널 외부 CLI 사용 안내</h2>
     <p>
-      사용자가 무료 클라우드 AI(K-EXAONE 2.5)를 명시적으로 선택해 질문한 범위에 한해, 사용자 기기에서 공식 K-EXAONE API(<code>https://api.exaone.ai</code>)로 TLS 1.3 직통 전송합니다.
-      전송 이후 처리는 LG AI Research의 약관 및 개인정보처리방침을 따릅니다.
+      Code 탭 내장 터미널에서 사용자가 직접 실행하는 외부 CLI 도구(Claude Code, Codex, Antigravity 등)는 해당 도구의 인증 및 네트워크 정책을 따릅니다.
+      Puzzli AI는 터미널 입출력이나 사내 문서 내용을 개발사 서버로 수집·중계하지 않습니다.
     </p>
 
     <h2>5. 파일 안전 및 즉시 권한 회수</h2>
@@ -137,7 +132,7 @@
 
     <h2>6. 독립 소프트웨어 고지 및 문의</h2>
     <p>
-      Puzzli AI는 Puzzlix의 독립 데스크톱 소프트웨어이며 Ollama, Google(Gemma), LG AI Research와 공식 제휴 관계가 아닙니다.<br />
+      Puzzli AI는 Puzzlix의 독립 데스크톱 소프트웨어이며 Ollama, Google(Gemma), Anthropic, OpenAI와 공식 제휴 관계가 아닙니다.<br />
       문의: <a href="mailto:dev1@puzzlix.info" style="color:var(--cobalt-text);">dev1@puzzlix.info</a>
     </p>
   </div>
@@ -169,7 +164,7 @@
         <span>·</span>
         <span>Puzzli AI v0.7.0</span>
         <span>·</span>
-        <span>로컬 AI(Ollama) · K-EXAONE 네이티브 작업실</span>
+        <span>로컬 AI(Ollama) · AI CLI 네이티브 작업실</span>
       </div>
       <div class="footer-links">
         <a href="../guide/index.html">가이드</a>

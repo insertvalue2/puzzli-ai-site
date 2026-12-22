@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <title>다운로드 & 시스템 사양 · Puzzli AI</title>
-  <meta name="description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 AI 엔진(로컬 AI vs K-EXAONE) 및 업데이트 내역을 확인하세요." />
+  <meta name="description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4) 및 업데이트 내역을 확인하세요." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Puzzlix" />
   <meta property="og:title" content="다운로드 & 시스템 사양 · Puzzli AI" />
-  <meta property="og:description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 AI 엔진(로컬 AI vs K-EXAONE) 및 업데이트 내역을 확인하세요." />
+  <meta property="og:description" content="Windows 11 / 10용 Puzzli AI v0.7.0 설치 파일, PC 사양별 추천 로컬 AI(Ollama · Gemma 4) 및 업데이트 내역을 확인하세요." />
   <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -39,11 +39,6 @@
     "operatingSystem": "Windows 10, Windows 11",
     "applicationCategory": "ProductivityApplication",
     "softwareVersion": "v0.7.0",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "KRW"
-    },
     "publisher": {
       "@type": "Organization",
       "name": "Puzzlix",
@@ -100,7 +95,7 @@
     <section class="container page-hero reveal is-visible">
   <span class="section-tag">다운로드 · v0.7.0</span>
   <h1>Puzzli AI Desktop</h1>
-  <p>Rust + Tauri 2 초경량 네이티브 앱 · 로컬 AI(Ollama · Gemma 4) &amp; 무료 K-EXAONE 2.5 지원.</p>
+  <p>Rust + Tauri 2 초경량 네이티브 앱 · 내 PC 로컬 AI (Ollama · Gemma 4) &amp; AI CLI 터미널 지원.</p>
 </section>
 
 <section class="section-tight">
@@ -127,7 +122,7 @@
           </div>
 
           <div class="tip-note" style="margin-top:16px;">
-            <strong>PC 사양 자동 맞춤 (무료):</strong> RAM 12GB 이상 PC는 앱 내 <strong>원클릭 로컬 AI(Ollama · Gemma 4)</strong>를, RAM 12GB 미만 저사양·무설치 PC는 <a href="https://docs.exaone.ai" target="_blank" rel="noreferrer" style="color:var(--cobalt-text); font-weight:600; text-decoration:underline;">무료 K-EXAONE 2.5 API</a>를 자동으로 추천합니다.
+            <strong>PC 사양 자동 맞춤:</strong> RAM 12GB 이상 PC는 앱 내 <strong>원클릭 로컬 AI(Ollama · Gemma 4)</strong>를 자동 추천하며, AI 설치를 건너뛰어도 <strong>폴더 관리·브리핑 보드·내장 CLI 터미널</strong>을 바로 사용할 수 있습니다.
           </div>
 
           <div class="tip-note" style="margin-top:10px;">
@@ -136,7 +131,7 @@
 
           <div class="spec-list">
             <div class="spec-item"><strong>운영체제</strong>Windows 11 / 10 (64-bit)</div>
-            <div class="spec-item"><strong>연동 엔진</strong>로컬 AI (Ollama · Gemma 4) &amp; K-EXAONE 2.5</div>
+            <div class="spec-item"><strong>로컬 엔진</strong>Ollama · Gemma 4 (자동 사양 맞춤)</div>
             <div class="spec-item"><strong>무결성 검증</strong>정식 파일 업로드 시 SHA-256 기재 예정</div>
             <div class="spec-item"><strong>런타임 · 게시자</strong>내장 WebView2 · Puzzlix</div>
           </div>
@@ -158,7 +153,7 @@
 
           <div class="spec-list">
             <div class="spec-item"><strong>지원 칩셋</strong>Apple Silicon (M1~M4) · Intel</div>
-            <div class="spec-item"><strong>엔진</strong>동일 Rust + Tauri 2 코어 · Ollama &amp; K-EXAONE</div>
+            <div class="spec-item"><strong>엔진</strong>동일 Rust + Tauri 2 코어 · Ollama 로컬 AI</div>
             <div class="spec-item"><strong>키 보관</strong>macOS Keychain 지원 예정</div>
             <div class="spec-item"><strong>게시자</strong>Puzzlix</div>
           </div>
@@ -179,7 +174,7 @@
     <div class="section-head" style="margin-bottom:24px;">
       <span class="section-tag">PC 사양별 자동 추천</span>
       <h2 class="section-title">내 컴퓨터에 맞는 AI 엔진을 앱이 자동으로 골라드립니다</h2>
-      <p class="section-sub">설치 후 첫 화면에서 하드웨어 사양을 감지해 가장 쾌적한 무료 엔진과 모델 크기를 추천합니다.</p>
+      <p class="section-sub">설치 후 첫 화면에서 하드웨어 사양을 감지해 가장 쾌적한 AI 엔진과 모델 크기를 추천합니다.</p>
     </div>
 
     <div class="compare-wrap">
@@ -193,9 +188,9 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>저사양 · 무설치 PC</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 8GB 이하 · CPU 전용</span></td>
-            <td>무료 클라우드 <strong>K-EXAONE 2.5</strong></td>
-            <td class="col-puzzli">설치 용량 부담 없이 512K 장문 채팅 · CLI 허브 · 브리핑 보드</td>
+            <td><strong>저사양 · AI 미설치 PC</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 8GB 이하 · 모델 미설치</span></td>
+            <td><strong>AI 설치 건너뛰기 · CLI 허브</strong></td>
+            <td class="col-puzzli">폴더 관리 · 브리핑 보드 · PowerShell / Claude Code / Codex 실행</td>
           </tr>
           <tr>
             <td><strong>일반 사무·개발 노트북</strong><br /><span style="font-size:12.5px; color:var(--ink-muted);">RAM 12~16GB</span></td>
@@ -226,7 +221,7 @@
         <span class="recipe-kind">v0.7.0 · 지금 바로 사용</span>
         <h3>지금 바로 할 수 있는 일</h3>
         <ul class="card-list">
-          <li><strong>듀얼 무료 AI 채팅</strong>: 원클릭 로컬 AI(Ollama · Gemma 4 + 비전 이미지 분석) &amp; 무료 클라우드 K-EXAONE 2.5 전환</li>
+          <li><strong>로컬 AI 채팅</strong>: 원클릭 로컬 AI(Ollama · Gemma 4 + 비전 이미지 분석) · 1회성 깊게 생각하기</li>
           <li><strong>로컬 전용 오피스 5종 RAG</strong>: <code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>·<code>.html</code> 검색, BM25+자모 보정, 원본 파일 바로 열기, 기본 내장 <strong>'퍼즐리설명서' 4종</strong></li>
           <li><strong>Code 탭 · CLI 멀티 터미널 허브</strong>: AI 없이도 폴더 등록·PowerShell/Claude/Codex/Antigravity 터미널 바로 시작, 작업 상태 감지, 재시작 세션 복원</li>
           <li><strong>브리핑 보드 &amp; 스킬 닥터</strong>: 변경 감지 수동 브리핑, 64KB 핵심 섹션 발췌, 직접 기록 3컬럼, 작업 지시서 복사, <code>.md</code> 편집, AI 규칙 진단</li>
@@ -238,7 +233,7 @@
         <h3>현재 제한 사항과 예정 로드맵</h3>
         <ul class="card-list">
           <li><strong>현재 제한</strong>: 실시간 인터넷 웹 검색, 이미지 스캔본 PDF OCR은 현재 미지원(텍스트 선택 가능 문서 지원)</li>
-          <li><strong>로컬·클라우드 전송 경계</strong>: 사내·개인 문서 RAG는 로컬 AI에서만 활성화되며, 클라우드 모드에서도 사내 문서는 외부로 전송되지 않습니다</li>
+          <li><strong>로컬-퍼스트 보안 경계</strong>: 사내·개인 문서 RAG는 내 PC 로컬 AI(<code>127.0.0.1</code>)에서만 작동하며 외부로 전송되지 않습니다</li>
           <li><strong>업데이트 예정 ①</strong>: macOS(Apple Silicon · Intel) 네이티브 빌드 및 Keychain 지원</li>
           <li><strong>업데이트 예정 ②</strong>: 선택형 실시간 웹 검색 토글 및 AI 추천 모델 원격 카탈로그</li>
         </ul>
@@ -297,7 +292,7 @@
         <span>·</span>
         <span>Puzzli AI v0.7.0</span>
         <span>·</span>
-        <span>로컬 AI(Ollama) · K-EXAONE 네이티브 작업실</span>
+        <span>로컬 AI(Ollama) · AI CLI 네이티브 작업실</span>
       </div>
       <div class="footer-links">
         <a href="../guide/index.html">가이드</a>
