@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>시작 가이드 · Puzzli AI</title>
+  <meta name="description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 또는 무료 K-EXAONE 연결, 샘플 문서 체험과 실전 프롬프트 8선." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Puzzlix" />
+  <meta property="og:title" content="시작 가이드 · Puzzli AI" />
+  <meta property="og:description" content="Puzzli AI 설치, 원클릭 로컬 AI(Ollama·Gemma 4) 또는 무료 K-EXAONE 연결, 샘플 문서 체험과 실전 프롬프트 8선." />
+  <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ai.puzzlix.info/assets/og-card.png" />
+  <link rel="icon" href="../assets/puzzli-app-icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../assets/puzzli-app-icon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Puzzli AI",
+    "url": "https://ai.puzzlix.info",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "v0.7.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Puzzlix",
+      "url": "https://puzzlix.info",
+      "email": "dev1@puzzlix.info"
+    }
+  }
+  </script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="../index.html" id="nav-brand">
+        <img src="../assets/puzzli-app-icon.png" alt="Puzzli" />
+        <span class="brand-word">Puzzli AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../index.html" class="">홈</a>
+        <a href="../features/index.html" class="">기능</a>
+        <a href="../guide/index.html" class="active">가이드</a>
+        <a href="../download/index.html" class="">다운로드</a>
+        <a href="../studio/index.html" class="">스튜디오</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환" title="라이트/다크 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+        <a href="../download/index.html" class="btn btn-primary btn-sm" id="header-download-cta">
+          <span>다운로드</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
+      <a href="../index.html" class="">홈</a>
+      <a href="../features/index.html" class="">기능</a>
+      <a href="../guide/index.html" class="active">가이드</a>
+      <a href="../download/index.html" class="">다운로드</a>
+      <a href="../studio/index.html" class="">스튜디오</a>
+      <a href="../privacy/index.html" class="">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container page-hero reveal is-visible">
+  <span class="section-tag">시작 가이드 · v0.7.0</span>
+  <h1>2단계면 바로 시작합니다</h1>
+  <p>PC 사양 자동 감지에 따라 원클릭 로컬 AI(Ollama · Gemma 4) 또는 무료 K-EXAONE 2.5로 바로 연결하세요.</p>
+</section>
+
+<section class="section-tight">
+  <div class="container step-stack reveal">
+    <div class="guide-step">
+      <div class="step-badge">01</div>
+      <div>
+        <h3>Puzzli AI 설치 및 PC 사양 자동 진단</h3>
+        <p><a href="../download/index.html" style="color:var(--cobalt-text); font-weight:600;">Windows 설치 파일(.exe)</a>을 실행하면 앱이 내 PC의 RAM과 GPU 사양을 자동으로 확인합니다.</p>
+        <div class="tip-note">첫 실행 시 Windows 보호 창이 뜨면 <strong>[추가 정보] → [실행]</strong>을 선택하세요.</div>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="step-badge">02</div>
+      <div>
+        <h3>내 PC에 맞는 무료 AI 연결 (로컬 AI 우선 · K-EXAONE 백업)</h3>
+        <p>
+          <strong>RAM 12GB 이상</strong>이면 앱 안에서 클릭 한 번으로 <strong>Ollama + Gemma 4</strong> 모델을 자동 설치·연결합니다.
+          설치가 부담스럽거나 <strong>저사양 PC(RAM 12GB 미만)</strong>라면 언제든 취소하고
+          <a href="https://docs.exaone.ai" target="_blank" rel="noreferrer" style="color:var(--cobalt-text); font-weight:600;">docs.exaone.ai</a>의 무료 K-EXAONE API 키로 바로 전환할 수 있습니다.
+        </p>
+        <div class="tip-note">로컬 모델 다운로드 중에도 <strong>[중단하고 무료 클라우드로 시작]</strong> 버튼으로 즉시 전환할 수 있으며, API 키는 Windows OS 키체인에만 암호화 보관됩니다.</div>
+      </div>
+    </div>
+
+    <div class="guide-step">
+      <div class="step-badge">03</div>
+      <div>
+        <h3>6단계 둘러보기 (Code→Chat) &amp; 내장 '퍼즐리설명서' 4종 체험</h3>
+        <p>
+          첫 실행 시 <strong>Code 탭(1~4) → Chat 탭(5~6)</strong> 순서로 6단계 스포트라이트 둘러보기가 진행되고, 끝나면 Chat 탭에 안착합니다.
+          기본 내장된 <strong>'퍼즐리설명서' 4종</strong>으로 사내 문서 질문을 먼저 체험한 뒤 일반 로컬 AI 대화·새 대화로 자연스럽게 이어갈 수 있습니다.
+        </p>
+        <div class="tip-note">AI 모델을 아직 설치하지 않았더라도 <strong>Code 탭에서 폴더 등록과 멀티 CLI 터미널</strong>은 바로 시작할 수 있습니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="spotlight-tour" style="padding-bottom:16px;">
+  <div class="container reveal">
+    <div class="section-head" style="margin-bottom:24px;">
+      <span class="section-tag">실제 앱 6단계 기능 둘러보기</span>
+      <h2 class="section-title">Code 탭부터 Chat 탭까지, 1분이면 구조를 익힙니다</h2>
+      <p class="section-sub">설치 직후 자동으로 열리는 6단계 스포트라이트 화면입니다. 각 카드를 클릭하면 원본 크기로 볼 수 있습니다.</p>
+    </div>
+
+    <div class="tour-grid">
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-1.webp" data-lightbox-caption="1 / 6 · Code 탭: 작업 폴더 한곳에 모으기">
+          <img src="../assets/screens/tour-1.webp" alt="6단계 기능 둘러보기 1단계 Code 탭 프로젝트 관리" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 1 / 6 · CODE</span>
+          <h3>작업 폴더 한곳에 모으기</h3>
+          <p>여러 개발·업무 폴더를 프로젝트 단위로 등록하고 현재 진행 상황을 한눈에 정리합니다.</p>
+        </div>
+      </article>
+
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-2.webp" data-lightbox-caption="2 / 6 · Code 탭: 4종 CLI 터미널 한 창 실행">
+          <img src="../assets/screens/tour-2.webp" alt="6단계 기능 둘러보기 2단계 멀티 CLI 터미널" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 2 / 6 · CODE</span>
+          <h3>멀티 CLI 터미널 바로 열기</h3>
+          <p>PowerShell·Claude Code·Codex·Antigravity 터미널을 프로젝트 폴더에 맞춰 한 창에서 실행합니다.</p>
+        </div>
+      </article>
+
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-3.webp" data-lightbox-caption="3 / 6 · Code 탭: 브리핑 보드와 내가 직접 기록해 두기">
+          <img src="../assets/screens/tour-3.webp" alt="6단계 기능 둘러보기 3단계 브리핑 보드" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 3 / 6 · CODE</span>
+          <h3>브리핑 보드 &amp; 직접 기록</h3>
+          <p>변경 감지된 폴더를 필요할 때 브리핑하고, 직접 적은 메모를 작업 지시서에 바로 반영합니다.</p>
+        </div>
+      </article>
+
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-4.webp" data-lightbox-caption="4 / 6 · Code 탭: AI 스킬 · 규칙 닥터">
+          <img src="../assets/screens/tour-4.webp" alt="6단계 기능 둘러보기 4단계 스킬 닥터" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 4 / 6 · CODE</span>
+          <h3>AI 스킬 · 규칙 닥터</h3>
+          <p>CLAUDE.md·AGENTS.md·GEMINI.md의 중복·충돌·비대화를 읽기 전용으로 진단합니다.</p>
+        </div>
+      </article>
+
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-5.webp" data-lightbox-caption="5 / 6 · Chat 탭: 내 PC 전용 사내·개인 문서 채팅">
+          <img src="../assets/screens/tour-5.webp" alt="6단계 기능 둘러보기 5단계 Chat 탭 사내 문서 채팅" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 5 / 6 · CHAT</span>
+          <h3>내 PC 사내·개인 문서 채팅</h3>
+          <p>기본 내장된 '퍼즐리설명서' 4종과 내 오피스 문서를 외부 유출 없이 로컬에서만 검색합니다.</p>
+        </div>
+      </article>
+
+      <article class="tour-card">
+        <div class="tour-thumb" data-lightbox-src="../assets/screens/tour-6.webp" data-lightbox-caption="6 / 6 · Chat 탭: 듀얼 AI 전환 및 새 대화 시작">
+          <img src="../assets/screens/tour-6.webp" alt="6단계 기능 둘러보기 6단계 Chat 탭 AI 전환과 새 대화" loading="lazy" />
+        </div>
+        <div class="tour-body">
+          <span class="tour-step-tag">STEP 6 / 6 · CHAT</span>
+          <h3>로컬 AI · K-EXAONE 자유 전환</h3>
+          <p>둘러보기를 마치면 Chat 탭에 안착해 사내 문서 체험 → 일반 AI 대화로 바로 이어집니다.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="video-guide" style="padding-bottom:16px;">
+  <div class="container reveal">
+    <div class="section-head" style="margin-bottom:24px;">
+      <span class="section-tag">빠른 시작 흐름</span>
+      <h2 class="section-title">로컬 AI 원클릭 설치부터 K-EXAONE 전환까지</h2>
+      <p class="section-sub">내 컴퓨터 환경에 맞춰 두 가지 무료 경로 중 하나를 선택하면, 이후 설정 화면에서 언제든 클릭 한 번으로 엔진을 바꿀 수 있습니다.</p>
+    </div>
+
+    <div class="card" style="padding:26px;">
+      <div class="dev-flow-strip" style="grid-template-columns:repeat(3, minmax(0, 1fr)); margin-bottom:18px;">
+        <div class="dev-flow-step">
+          <span class="dev-flow-num">트랙 A · 로컬 AI</span>
+          <strong>Ollama · Gemma 4 원클릭</strong>
+          <span>RAM 12GB+ 권장 · 100% 오프라인 · 사내 문서 RAG 및 이미지 분석 지원</span>
+        </div>
+        <div class="dev-flow-step">
+          <span class="dev-flow-num">트랙 B · 무료 클라우드</span>
+          <strong>K-EXAONE 2.5 키 연결</strong>
+          <span>저사양·무설치 PC 권장 · docs.exaone.ai 2분 발급 · 512K 초장문 지원</span>
+        </div>
+        <div class="dev-flow-step">
+          <span class="dev-flow-num">AI 없이도 바로 시작</span>
+          <strong>폴더 · CLI · 브리핑 보드</strong>
+          <span>내장 퍼즐리설명서 4종 체험 · 4종 CLI 터미널 · 작업 지시서 복사</span>
+        </div>
+      </div>
+
+      <div class="tip-note" style="margin-top:0; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;">
+        <span><strong>무료 클라우드 키가 필요하신가요?</strong> · LG AI연구원 공식 콘솔에서 카드 등록 없이 무료 API 키를 발급받을 수 있습니다.</span>
+        <a href="https://docs.exaone.ai/ko/docs/authentication" target="_blank" rel="noreferrer" class="btn btn-glass btn-sm">EXAONE 키 발급 페이지 열기 ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container reveal">
+    <div class="section-head" style="margin-bottom:22px;">
+      <span class="section-tag">실전 프롬프트</span>
+      <h2 class="section-title">복사해서 바로 쓰는 8가지 예시</h2>
+      <p class="section-sub">내 용도에 맞는 탭을 선택해 그대로 복사해서 붙여넣어 보세요.</p>
+    </div>
+
+    <div class="os-tabs" data-recipe-filter role="tablist" aria-label="프롬프트 유형 선택" style="margin-bottom:20px;">
+      <button type="button" class="os-tab active" data-filter="all">전체 (8)</button>
+      <button type="button" class="os-tab" data-filter="office">문서 · 일반 업무 (4)</button>
+      <button type="button" class="os-tab" data-filter="dev">개발자 · CLI · 스킬 (4)</button>
+    </div>
+
+    <div class="grid-2" data-recipe-grid>
+      <article class="card" data-recipe-cat="office">
+        <span class="recipe-kind">로컬 RAG · 보고</span>
+        <h3>주간·월간 오피스 문서 취합</h3>
+        <div class="recipe-prompt" id="recipe-1">연결된 폴더의 한글(.hwpx)·엑셀(.xlsx)·PPT(.pptx) 보고서를 합쳐 핵심 성과, 부서별 비교표, 지연 이슈, 차주 일정을 임원 보고용으로 정리해 줘. 출처 파일명과 위치를 표시해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-1">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="office">
+        <span class="recipe-kind">로컬 RAG · 사내 규정</span>
+        <h3>사내 규정·계약서 핵심 추출</h3>
+        <div class="recipe-prompt" id="recipe-2">이 폴더의 사내 규정·공고·계약 문서에서 필수 제출 서류, 마감일, 주의 조항을 체크리스트 표로 뽑고 원문 근거를 달아 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-2">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="office">
+        <span class="recipe-kind">로컬 RAG · 검수</span>
+        <h3>수치·날짜 교차 검수</h3>
+        <div class="recipe-prompt" id="recipe-3">이 폴더 문서 간 수치·날짜·용어 충돌과 누락 항목을 [파일명:L번호] 근거와 함께 검수표로 정리해 줘. 원본은 수정하지 마.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-3">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="office">
+        <span class="recipe-kind">로컬 멀티모달 · 커뮤니케이션</span>
+        <h3>스크린샷·자료 기반 공지 초안</h3>
+        <div class="recipe-prompt" id="recipe-4">첨부한 화면 캡처와 폴더 자료를 바탕으로 핵심 일정·준비 사항·문의처를 담은 정중한 사내 공지문과 회신 메일 초안을 작성해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-4">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="dev">
+        <span class="recipe-kind">개발자 · 브리핑 · 지시서</span>
+        <h3>CLI 에이전트용 작업 지시서 작성</h3>
+        <div class="recipe-prompt" id="recipe-5">현재 프로젝트의 최근 변경 내역과 남은 일(SESSION_HANDOFF.md)을 바탕으로 Claude Code·Codex 터미널에 바로 전달할 작업 지시서를 작성해 줘. 목적, 수정 대상 파일, 금지 규칙, 검증 명령을 포함해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-5">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="dev">
+        <span class="recipe-kind">개발자 · 보안·성능</span>
+        <h3>보안·성능 정밀 리뷰 Diff</h3>
+        <div class="recipe-prompt" id="recipe-6">선택한 파일에서 인증·권한 우회, 경로 탈출, 민감정보 로깅, N+1 쿼리·블로킹 I/O·중복 파싱 병목, 취소 토큰(Cancellation) 누락을 점검해 줘. 각 이슈를 심각도(P0~P2)로 분류하고 재현 조건과 최소 변경 Unified Diff 패치를 제시해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-6">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="dev">
+        <span class="recipe-kind">개발자 · 스킬 닥터</span>
+        <h3>스킬·규칙 파일(CLAUDE.md · SKILL.md) 정비</h3>
+        <div class="recipe-prompt" id="recipe-7">이 프로젝트의 CLAUDE.md, AGENTS.md, SKILL.md 파일에서 중복되거나 서로 충돌하는 지시, 토큰을 과도하게 차지하는 장황한 규칙을 찾아내고 간결한 표준 초안으로 정리해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-7">복사</button></div>
+      </article>
+
+      <article class="card" data-recipe-cat="dev">
+        <span class="recipe-kind">개발자 · 에이전트 하네스</span>
+        <h3>AI 에이전트 회귀 평가셋 구축</h3>
+        <div class="recipe-prompt" id="recipe-8">이 프로젝트의 핵심 기능을 자동 검증할 에이전트 하네스를 설계해 줘. TASK.md(절대 불변식·성공 기준), cases.json(정상·경계·오분류 방지 테스트 케이스), 오프라인 모의(Mock) 회귀 테스트 항목을 정리해 줘.</div>
+        <div class="recipe-foot"><button type="button" class="btn btn-glass btn-sm" data-copy-target="recipe-8">복사</button></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container reveal">
+    <div class="section-head">
+      <span class="section-tag">개발자 워크플로우</span>
+      <h2 class="section-title">CLI 멀티 터미널 · 브리핑 보드 · 스킬 닥터 연결</h2>
+      <p class="section-sub">유료 코딩 CLI(Claude Code · Codex · Antigravity)를 쓰시는 개발자라면, Puzzli AI를 여러 프로젝트를 한눈에 지휘하는 무료 데스크톱 관제실로 활용해 보세요.</p>
+    </div>
+
+    <div class="dev-flow-strip">
+      <div class="dev-flow-step">
+        <span class="dev-flow-num">STEP 01</span>
+        <strong>프로젝트 등록 · CLI 실행</strong>
+        <span>Code 탭에서 프로젝트별 <code>Claude</code>·<code>Codex</code>·<code>Antigravity</code>·<code>PowerShell</code> 즉시 실행</span>
+      </div>
+      <div class="dev-flow-step">
+        <span class="dev-flow-num">STEP 02</span>
+        <strong>입력 대기 감지 · 복원</strong>
+        <span><code>작업 중 / 대기</code> 배지로 확인 필요한 터미널만 즉시 점프</span>
+      </div>
+      <div class="dev-flow-step">
+        <span class="dev-flow-num">STEP 03</span>
+        <strong>브리핑 · 작업 지시서 복사</strong>
+        <span>변경 감지 수동 브리핑 + 직접 기록 3컬럼 → 원클릭 지시서 복사</span>
+      </div>
+      <div class="dev-flow-step">
+        <span class="dev-flow-num">STEP 04</span>
+        <strong>스킬 · 규칙 닥터 진단</strong>
+        <span><code>CLAUDE.md</code>·<code>AGENTS.md</code> 비대화·충돌 자동 검수</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container reveal">
+    <div class="section-head">
+      <span class="section-tag">자주 묻는 질문</span>
+      <h2 class="section-title">궁금한 점만 모았습니다</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>진짜로 무료로 쓸 수 있나요?</summary>
+        <p>네. Puzzli AI 앱, 로컬 AI(Ollama · Apache 2.0 Gemma 4), 그리고 LG AI연구원의 K-EXAONE 2.5 API 키 모두 구독료·카드 등록 없이 무료로 시작할 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>AI 모델을 설치하지 않고 폴더 관리나 터미널만 먼저 쓸 수 있나요?</summary>
+        <p>네. 온보딩을 건너뛰거나 나중에 연결해도 Code 탭에서 작업 폴더 등록, PowerShell·Claude Code·Codex·Antigravity 멀티 터미널, 직접 기록 메모와 <code>.md</code> 편집 기능을 바로 사용할 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>내 PC 사양이 낮아도 사용할 수 있나요?</summary>
+        <p>네. RAM 12GB 이상 PC에서는 로컬 AI(Gemma 4)를 원클릭으로 추천하며, RAM 8GB 이하 등 저사양 PC에서는 무리하게 로컬 모델을 설치하지 않도록 안내하고 무료 클라우드 K-EXAONE 2.5로 바로 연결해 드립니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>사내 문서를 연결하면 외부 서버로 전송되나요?</summary>
+        <p>아니요. 오피스 5종(<code>.hwpx</code>·<code>.pdf</code>·<code>.docx</code>·<code>.xlsx</code>·<code>.pptx</code>) 사내·개인 문서 검색(RAG)은 로컬 AI 전용으로만 작동하며, 클라우드 모드에서는 외부 전송이 원천 차단됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>이미지나 스크린샷도 분석할 수 있나요?</summary>
+        <p>네. 로컬 AI(Gemma 4 비전 모델) 연결 시 채팅창에 이미지를 첨부하거나 붙여넣어 바로 분석할 수 있습니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>원본 파일이나 코드가 마음대로 수정되나요?</summary>
+        <p>아니요. 문서 분석과 스킬 닥터 진단은 철저히 읽기 전용이며, 사용자가 브리핑 보드의 <code>.md</code> 편집기에서 직접 저장하거나 CLI 터미널에서 명시적으로 실행한 작업만 반영됩니다.</p>
+      </details>
+      <details class="faq-item">
+        <summary>일일 한도(429)나 키 만료(401) 시 어떻게 하나요?</summary>
+        <p>K-EXAONE 사용 중 한도나 만료가 발생하면 한국어 안내 카드가 뜨며 10초 만에 새 키로 교체하거나, 로컬 AI(Ollama)로 즉시 전환해 이어서 작업할 수 있습니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container reveal">
+    <div class="cta-banner">
+      <div>
+        <h2>준비가 끝났습니다, 지금 바로 시작해 보세요</h2>
+        <p>로컬 AI(Gemma 4)와 무료 K-EXAONE을 한 앱에서 — 내 PC 무료 AI 작업실을 열어보세요.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="../download/index.html" class="btn btn-primary btn-lg">
+          <span>다음 · Windows 다운로드</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+        <a href="../features/index.html" class="btn btn-glass btn-lg">← 기능 다시 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Puzzlix</strong>
+        <span>·</span>
+        <span>Puzzli AI v0.7.0</span>
+        <span>·</span>
+        <span>로컬 AI(Ollama) · K-EXAONE 네이티브 작업실</span>
+      </div>
+      <div class="footer-links">
+        <a href="../guide/index.html">가이드</a>
+        <a href="../download/index.html">다운로드</a>
+        <a href="../changelog/index.html">업데이트 기록</a>
+        <a href="../privacy/index.html">개인정보처리방침</a>
+        <a href="mailto:dev1@puzzlix.info">dev1@puzzlix.info</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>

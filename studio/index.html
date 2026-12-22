@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>Puzzlix 스튜디오 — 퍼즐리와 함께 만드는 소프트웨어 · Puzzli AI</title>
+  <meta name="description" content="Puzzlix 스튜디오 소개, 공식 마스코트 퍼즐리(Puzzli), Puzzli Book 웹북 플랫폼, Puzzli Game 및 공식 문의처 안내입니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Puzzlix" />
+  <meta property="og:title" content="Puzzlix 스튜디오 — 퍼즐리와 함께 만드는 소프트웨어 · Puzzli AI" />
+  <meta property="og:description" content="Puzzlix 스튜디오 소개, 공식 마스코트 퍼즐리(Puzzli), Puzzli Book 웹북 플랫폼, Puzzli Game 및 공식 문의처 안내입니다." />
+  <meta property="og:image" content="https://ai.puzzlix.info/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://ai.puzzlix.info/assets/og-card.png" />
+  <link rel="icon" href="../assets/puzzli-app-icon.ico" type="image/x-icon" />
+  <link rel="apple-touch-icon" href="../assets/puzzli-app-icon.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.min.js"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Puzzli AI",
+    "url": "https://ai.puzzlix.info",
+    "operatingSystem": "Windows 10, Windows 11",
+    "applicationCategory": "ProductivityApplication",
+    "softwareVersion": "v0.7.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Puzzlix",
+      "url": "https://puzzlix.info",
+      "email": "dev1@puzzlix.info"
+    }
+  }
+  </script>
+  <script src="../js/site.js" defer></script>
+</head>
+<body>
+  
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="../index.html" id="nav-brand">
+        <img src="../assets/puzzli-app-icon.png" alt="Puzzli" />
+        <span class="brand-word">Puzzli AI</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="../index.html" class="">홈</a>
+        <a href="../features/index.html" class="">기능</a>
+        <a href="../guide/index.html" class="">가이드</a>
+        <a href="../download/index.html" class="">다운로드</a>
+        <a href="../studio/index.html" class="active">스튜디오</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환" title="라이트/다크 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+        <a href="../download/index.html" class="btn btn-primary btn-sm" id="header-download-cta">
+          <span>다운로드</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴">
+      <a href="../index.html" class="">홈</a>
+      <a href="../features/index.html" class="">기능</a>
+      <a href="../guide/index.html" class="">가이드</a>
+      <a href="../download/index.html" class="">다운로드</a>
+      <a href="../studio/index.html" class="active">스튜디오</a>
+      <a href="../privacy/index.html" class="">개인정보처리방침</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container page-hero reveal is-visible">
+  <span class="section-tag">Puzzlix 스튜디오</span>
+  <h1>일상의 생산성과<br />즐거움을 연결합니다</h1>
+  <p>빠르고 안전한 데스크톱 AI 작업실부터 디지털 웹북, 캐주얼 게임까지 매일 손이 가는 소프트웨어를 만드는 독립 스튜디오.</p>
+</section>
+
+<section class="section-tight">
+  <div class="container grid-3 reveal">
+    <article class="card card-hover">
+      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <img src="../assets/puzzli-thinking.png" alt="Puzzli" style="width:102px; height:102px; object-fit:contain;" />
+      </div>
+      <span class="version-tag">v0.7.0</span>
+      <h3>Puzzli AI</h3>
+      <p>로컬 AI·오피스 5종 RAG·AI CLI 멀티 터미널을 담은 내 PC 무료 AI 작업실.</p>
+    </article>
+
+    <article class="card card-hover">
+      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <img src="../assets/puzzli-book.png" alt="Puzzli Book" style="width:102px; height:102px; object-fit:contain;" />
+      </div>
+      <span class="version-tag" style="color:var(--ink-muted);">개발 중</span>
+      <h3>Puzzli Book</h3>
+      <p>차세대 디지털 웹북 플랫폼.</p>
+    </article>
+
+    <article class="card card-hover">
+      <div style="height:110px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">
+        <img src="../assets/puzzli-game.png" alt="Puzzli Game" style="width:102px; height:102px; object-fit:contain;" />
+      </div>
+      <span class="version-tag" style="color:var(--ink-muted);">준비 중</span>
+      <h3>Puzzli Game</h3>
+      <p>퍼즐리와 함께하는 캐주얼 게임.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section" style="padding-bottom:12px;">
+  <div class="container reveal">
+    <div class="section-head">
+      <span class="section-tag">스튜디오 철학</span>
+      <h2 class="section-title">가볍고 안전하게, 매일 손이 가는 도구</h2>
+      <p class="section-sub">화려한 수식어보다 실행 속도, 개인정보 보호, 직관적인 사용성을 먼저 생각합니다. Rust 네이티브 기술과 깔끔한 인터페이스로 오래 신뢰받는 소프트웨어를 만듭니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <span class="recipe-kind">01 · 프라이버시 &amp; 경량화</span>
+        <h3>내 PC에서 빠르고 안전하게</h3>
+        <p>불필요한 중계 서버와 무거운 실행 환경을 덜어내고, 사용자 기기에서 즉각 반응하는 네이티브 소프트웨어를 설계합니다.</p>
+        <ul class="card-list">
+          <li>Rust + Tauri 2 기반의 초경량 네이티브 아키텍처</li>
+          <li>사용자 파일·API 키를 로컬에만 보관하는 무중계(BYOK) 설계</li>
+          <li>실측 벤치마크와 자동 회귀 테스트로 체감 성능 지속 개선</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="recipe-kind">02 · 직관적인 경험 &amp; 열린 소통</span>
+        <h3>처음 써도 쉬운 설계, 함께 키우는 제품</h3>
+        <p>복잡한 설정 없이 누구나 3분 안에 익혀 매일 쓰는 제품을 목표로, 사용자의 실제 의견과 버그 제보를 빠르게 반영합니다.</p>
+        <ul class="card-list">
+          <li>일상 문서 정리부터 개발자 코드 리뷰까지 하나의 깔끔한 작업실</li>
+          <li>웹북(Puzzli Book)·캐주얼 게임(Puzzli Game)으로 확장하는 퍼즐리 유니버스</li>
+          <li>제휴·피드백·버그 제보: <a href="mailto:dev1@puzzlix.info" style="color:var(--cobalt-text); font-weight:600;">dev1@puzzlix.info</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container reveal">
+    <div class="section-head">
+      <span class="section-tag">공식 마스코트</span>
+      <h2 class="section-title">퍼즐리 (Puzzli)</h2>
+    </div>
+
+    <div class="mascot-grid">
+      <div class="mascot-tile"><img src="../assets/puzzli-welcome.png" alt="인사" /><span>인사</span></div>
+      <div class="mascot-tile"><img src="../assets/puzzli-thinking.png" alt="분석" /><span>분석</span></div>
+      <div class="mascot-tile"><img src="../assets/puzzli-coding.png" alt="코딩" /><span>코딩</span></div>
+      <div class="mascot-tile"><img src="../assets/puzzli-book.png" alt="웹북" /><span>웹북</span></div>
+      <div class="mascot-tile"><img src="../assets/puzzli-game.png" alt="게임" /><span>게임</span></div>
+      <div class="mascot-tile"><img src="../assets/puzzli-rest.png" alt="휴식" /><span>휴식</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0;">
+  <div class="container reveal">
+    <div class="card">
+      <div class="spec-list" style="margin-top:0;">
+        <div class="spec-item"><strong>상호</strong>Puzzlix</div>
+        <div class="spec-item"><strong>대표</strong>김근호</div>
+        <div class="spec-item"><strong>이메일</strong><a href="mailto:dev1@puzzlix.info" style="color:var(--cobalt-text);">dev1@puzzlix.info</a></div>
+        <div class="spec-item"><strong>웹사이트</strong><a href="https://puzzlix.info" style="color:var(--cobalt-text);">puzzlix.info</a> (회사) · <a href="https://ai.puzzlix.info" style="color:var(--cobalt-text);">ai.puzzlix.info</a> (Puzzli AI)</div>
+        <div class="spec-item" style="grid-column: 1 / -1;"><strong>소재지</strong>Busan, Republic of Korea</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container reveal">
+    <div class="cta-banner">
+      <div>
+        <h2>퍼즐리와 함께 내 PC AI 작업실을 열어보세요</h2>
+        <p>구독료 0원, 중계 서버 없는 네이티브 데스크톱 앱을 지금 바로 만나보세요.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="../download/index.html" class="btn btn-primary btn-lg">
+          <span>Windows 다운로드</span>
+          <span class="btn-arrow" aria-hidden="true">↓</span>
+        </a>
+        <a href="../index.html" class="btn btn-glass btn-lg">
+          <span>다음 · 첫 화면으로</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Puzzlix</strong>
+        <span>·</span>
+        <span>Puzzli AI v0.7.0</span>
+        <span>·</span>
+        <span>로컬 AI(Ollama) · K-EXAONE 네이티브 작업실</span>
+      </div>
+      <div class="footer-links">
+        <a href="../guide/index.html">가이드</a>
+        <a href="../download/index.html">다운로드</a>
+        <a href="../changelog/index.html">업데이트 기록</a>
+        <a href="../privacy/index.html">개인정보처리방침</a>
+        <a href="mailto:dev1@puzzlix.info">dev1@puzzlix.info</a>
+      </div>
+    </div>
+  </footer>
+
+  
+</body>
+</html>
