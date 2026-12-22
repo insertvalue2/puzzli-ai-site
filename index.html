@@ -85,11 +85,11 @@
   </header>
 
   <main>
-    <!-- ==================== HERO + REAL APP 4-TAB VIEWER ==================== -->
+    <!-- ==================== HERO + INTERACTIVE LIVE AI CHAT VIEWER ==================== -->
     <section class="ed-hero">
       <div class="container">
         <div class="ed-hero-head">
-          <p class="ed-eyebrow">Puzzli AI v0.7.0 · Windows 데스크톱 작업실</p>
+          <p class="ed-eyebrow"><span class="ed-ai-dot" aria-hidden="true"></span>Puzzli AI v0.7.0 · Local LLM (Gemma 4) &amp; AI CLI 작업실</p>
           <h1 class="ed-title">어제 하던 작업을,<br />내 PC에서 바로 이어가세요</h1>
           <p class="ed-sub">ChatGPT처럼 내 PC에서 편하게 질문하고, 내장 터미널로 Claude Code·Codex를 그대로 쓰세요. 며칠 전 작업도 폴더별 브리핑으로 바로 이어갈 수 있습니다.</p>
           <div class="ed-actions">
@@ -103,34 +103,76 @@
           </div>
         </div>
 
-        <!-- Real Windows App Viewer (Manual Switch Only, No Auto-Loop) -->
+        <!-- Real Windows App Viewer (Tab 1: Interactive Typing AI Chat Demo) -->
         <div class="ed-viewer-wrap" id="app-screens" data-screen-showcase>
           <div class="ed-viewer">
             <div class="ed-viewer-bar">
               <div class="ed-viewer-tabs" role="tablist" aria-label="실제 앱 화면 선택">
-                <button type="button" class="ed-tab-btn active" role="tab" aria-selected="true" data-screen-tab="overview">
-                  <span class="ed-tab-idx">[01]</span>3초 작업 복귀
+                <button type="button" class="ed-tab-btn active" role="tab" aria-selected="true" data-screen-tab="chat">
+                  <span class="ed-tab-idx">[01]</span>로컬 AI 채팅 · 직접 체험
+                </button>
+                <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="overview">
+                  <span class="ed-tab-idx">[02]</span>3초 작업 복귀
                 </button>
                 <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="rag">
-                  <span class="ed-tab-idx">[02]</span>로컬 문서 질문
+                  <span class="ed-tab-idx">[03]</span>로컬 문서 질문
                 </button>
                 <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="cli">
-                  <span class="ed-tab-idx">[03]</span>CLI 멀티 터미널
+                  <span class="ed-tab-idx">[04]</span>CLI 멀티 터미널
                 </button>
                 <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="board">
-                  <span class="ed-tab-idx">[04]</span>폴더별 브리핑 보드
-                </button>
-                <button type="button" class="ed-tab-btn" role="tab" aria-selected="false" data-screen-tab="chat">
-                  <span class="ed-tab-idx">[05]</span>로컬 AI 채팅
+                  <span class="ed-tab-idx">[05]</span>폴더별 브리핑 보드
                 </button>
               </div>
-              <span class="ed-viewer-hint">화면 클릭 시 원본 확대</span>
+              <span class="ed-viewer-hint">입력창에 직접 질문해 보세요</span>
             </div>
 
             <div class="ed-viewer-stage">
-              <div class="ed-screen-panel active" data-screen-panel="overview">
+              <!-- TAB 1: Interactive Typing AI Chat over Cropped Real chat-home.webp -->
+              <div class="ed-screen-panel active" data-screen-panel="chat">
+                <div class="ed-live-stage" id="puzzli-live-chat">
+                  <img class="ed-live-bg" src="./assets/screens/chat-home.webp" alt="Puzzli AI 실제 로컬 채팅 창 프레임" />
+                  <div class="ed-live-overlay">
+                    <div class="ed-live-scroll" data-live-scroll>
+                      <div class="ed-live-empty" data-live-empty>
+                        <img src="./assets/puzzli-welcome.png" alt="퍼즐리" />
+                        <span class="ed-live-badge">퍼즐리</span>
+                        <h3>무엇을 도와드릴까요?</h3>
+                        <p>외부 전송 0% · 내 PC에서 바로 동작하는 로컬 AI 채팅<br />아래 입력창에 직접 질문하거나 예시를 눌러 AI 응답을 체험해 보세요.</p>
+                        <div class="ed-live-chips">
+                          <button type="button" class="ed-live-chip" data-live-prompt="사내 규정 문서에서 경비 정산 기준 찾아줘">사내 규정 경비 기준 찾기</button>
+                          <button type="button" class="ed-live-chip" data-live-prompt="어제 멈춘 프로젝트 3초 브리핑해줘">어제 작업 3초 브리핑</button>
+                          <button type="button" class="ed-live-chip" data-live-prompt="Claude Code랑 Codex 같이 쓰는 법 알려줘">Claude Code · Codex 실행</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <form class="ed-live-composer" data-live-form autocomplete="off">
+                      <input type="text" class="ed-live-input" data-live-input placeholder="내 PC 로컬 AI에게 무엇이든 물어보세요 (예: 사내 문서 요약해줘)..." aria-label="로컬 AI에게 질문 입력" />
+                      <div class="ed-live-toolbar">
+                        <div class="ed-live-tools-left">
+                          <button type="button" class="ed-live-tool active" data-live-rag aria-pressed="true">사내문서 ON</button>
+                          <button type="button" class="ed-live-tool" data-live-think aria-pressed="false">✨ 깊게 생각하기</button>
+                          <button type="button" class="ed-live-reset" data-live-reset style="display:none;">새 대화</button>
+                        </div>
+                        <div class="ed-live-tools-right">
+                          <span class="ed-live-model">gemma4:e4b</span>
+                          <button type="submit" class="ed-live-send" aria-label="전송">↑</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+                <div class="ed-screen-caption">
+                  <span><strong>로컬 AI 채팅 · 실시간 체험</strong> — 직접 질문을 입력하고 Enter를 누르면 내 PC 로컬 AI(Gemma 4)의 문서 검색·추론 응답 흐름을 미리 체험할 수 있습니다.</span>
+                  <span class="mono" style="font-size:12px; color:var(--accent);">Interactive Demo</span>
+                </div>
+              </div>
+
+              <!-- TAB 2: Overview Home -->
+              <div class="ed-screen-panel" data-screen-panel="overview">
                 <div class="ed-screen-frame" data-lightbox-src="./assets/screens/overview-home.webp" data-lightbox-caption="Code 탭 · 전체 현황 3초 작업 복귀 및 폴더 연결 홈">
-                  <img src="./assets/screens/overview-home.webp" alt="Puzzli Code 탭 전체 현황 — 폴더만 연결하면 어제 한 일과 오늘 첫 할 일을 3초 만에 복귀하는 실제 화면" />
+                  <img src="./assets/screens/overview-home.webp" alt="Puzzli Code 탭 전체 현황 — 폴더만 연결하면 어제 한 일과 오늘 첫 할 일을 3초 만에 복귀하는 실제 화면" loading="lazy" />
                 </div>
                 <div class="ed-screen-caption">
                   <span><strong>전체 현황 · 3초 작업 복귀</strong> — 폴더만 연결해 두면 어제까지 한 작업과 오늘 첫 할 일, CLI 터미널까지 한 화면에 준비됩니다.</span>
@@ -138,6 +180,7 @@
                 </div>
               </div>
 
+              <!-- TAB 3: Local RAG -->
               <div class="ed-screen-panel" data-screen-panel="rag">
                 <div class="ed-screen-frame" data-lightbox-src="./assets/screens/rag-chat.webp" data-lightbox-caption="Chat 탭 · 로컬 전용 오피스 5종 문서 질문(RAG) 및 출처 확인">
                   <img src="./assets/screens/rag-chat.webp" alt="Puzzli Chat 탭에서 사내·개인 오피스 문서를 로컬 AI로 검색하고 출처를 확인하는 실제 화면" loading="lazy" />
@@ -148,6 +191,7 @@
                 </div>
               </div>
 
+              <!-- TAB 4: CLI Multi Terminal -->
               <div class="ed-screen-panel" data-screen-panel="cli">
                 <div class="ed-screen-frame" data-lightbox-src="./assets/screens/cli-terminal.webp" data-lightbox-caption="Code 탭 · PowerShell·Claude Code·Codex·Antigravity 내장 멀티 터미널">
                   <img src="./assets/screens/cli-terminal.webp" alt="Puzzli Code 탭에서 PowerShell과 Claude Code, Codex 터미널을 실행하는 실제 화면" loading="lazy" />
@@ -158,6 +202,7 @@
                 </div>
               </div>
 
+              <!-- TAB 5: Briefing Board -->
               <div class="ed-screen-panel" data-screen-panel="board">
                 <div class="ed-screen-frame" data-lightbox-src="./assets/screens/briefing-board.webp" data-lightbox-caption="Code 탭 · 폴더별 3줄 브리핑 · 직접 기록 메모 · 작업 지시서 복사">
                   <img src="./assets/screens/briefing-board.webp" alt="Puzzli Code 탭의 브리핑 보드와 직접 기록 3열 메모 실제 화면" loading="lazy" />
@@ -165,16 +210,6 @@
                 <div class="ed-screen-caption">
                   <span><strong>폴더별 브리핑 보드</strong> — 며칠 전에 멈춘 프로젝트의 변경 내역과 남은 할 일을 3줄로 정리하고 작업 지시서를 복사합니다.</span>
                   <span class="mono" style="font-size:12px; color:var(--ink-muted);">Code 탭</span>
-                </div>
-              </div>
-
-              <div class="ed-screen-panel" data-screen-panel="chat">
-                <div class="ed-screen-frame" data-lightbox-src="./assets/screens/chat-home.webp" data-lightbox-caption="Chat 탭 · 내 PC 로컬 AI 새 대화 홈 및 이미지 첨부">
-                  <img src="./assets/screens/chat-home.webp" alt="Puzzli Chat 탭 로컬 AI 새 대화 홈 실제 화면" loading="lazy" />
-                </div>
-                <div class="ed-screen-caption">
-                  <span><strong>로컬 AI 채팅 · 이미지 분석</strong> — PC 사양에 맞는 Ollama·Gemma 4 모델을 원클릭으로 연결해 질문과 스크린샷 분석을 진행합니다.</span>
-                  <span class="mono" style="font-size:12px; color:var(--ink-muted);">Chat 탭</span>
                 </div>
               </div>
             </div>
@@ -186,59 +221,102 @@
     <!-- ==================== 1-LINE TECHNICAL SPEC STRIP ==================== -->
     <div class="ed-spec-strip" aria-label="핵심 설계 명세">
       <div class="container ed-spec-inner">
+        <span class="ed-spec-item">Local LLM · Ollama &amp; Gemma 4</span>
+        <span class="ed-spec-item">오피스 5종 로컬 RAG</span>
         <span class="ed-spec-item">Rust + Tauri 2 네이티브</span>
-        <span class="ed-spec-item">내 PC 로컬 실행</span>
-        <span class="ed-spec-item">원본 파일 수정 0건</span>
-        <span class="ed-spec-item">.env · 비밀키 자동 제외</span>
+        <span class="ed-spec-item">원본 파일 수정 0건 · .env 자동 제외</span>
       </div>
     </div>
 
-    <!-- ==================== [01] CORE CAPABILITIES (2x2 BENTO) ==================== -->
+    <!-- ==================== [01] CORE AI CAPABILITIES (2x2 BENTO WITH CRISP UI) ==================== -->
     <section class="ed-section">
       <div class="container ed-split reveal">
         <aside class="ed-aside">
           <span class="ed-index">[01]</span>
-          <h2 class="ed-aside-title">핵심 작업 흐름</h2>
-          <p class="ed-aside-desc">불필요한 장식을 덜어내고, 질문·터미널·브리핑·로컬 보안 네 가지에 집중했습니다.</p>
+          <h2 class="ed-aside-title">핵심 AI 엔진 · 작업 흐름</h2>
+          <p class="ed-aside-desc">로컬 LLM 추론, 문서 RAG 검색, AI CLI 멀티 터미널, 3줄 브리핑을 한 창에 통합했습니다.</p>
         </aside>
 
         <div class="ed-bento">
           <article class="ed-bento-card">
-            <span class="ed-bento-num">01 / CHAT · RAG</span>
+            <span class="ed-bento-num">01 / LOCAL RAG · VISION</span>
             <h3>내 PC에서 ChatGPT처럼 질문·문서 검색</h3>
-            <p>일상 질문부터 HWPX·PDF·DOCX·XLSX·PPTX 사내 문서 검색과 스크린샷 분석까지 내 PC 안에서 바로 답을 찾습니다.</p>
-            <div class="ed-bento-thumb" data-lightbox-src="./assets/screens/rag-chat.webp" data-lightbox-caption="사내·개인 오피스 5종 로컬 문서 검색(RAG)">
-              <img src="./assets/screens/rag-chat.webp" alt="로컬 문서 검색 화면" loading="lazy" />
+            <p>오피스 5종 사내 문서와 스크린샷을 내 PC에서 직접 파싱하고, 출처 파일과 근거 문단을 함께 제시합니다.</p>
+            <div class="ed-viz-box" aria-label="로컬 문서 RAG 출처 대조 예시">
+              <div class="ed-viz-bar">
+                <span>LOCAL RAG · BM25 + 자모 보정</span>
+                <span class="ed-viz-tag">외부 전송 0</span>
+              </div>
+              <div class="ed-viz-body">
+                <div class="ed-rag-pills">
+                  <span class="ed-rag-pill">.hwpx</span>
+                  <span class="ed-rag-pill">.pdf</span>
+                  <span class="ed-rag-pill">.docx</span>
+                  <span class="ed-rag-pill">.xlsx</span>
+                  <span class="ed-rag-pill">.pptx</span>
+                </div>
+                <div class="ed-rag-hit">
+                  <div class="ed-rag-hit-head">
+                    <span>출처 1 · 복지_경비규정.xlsx</span>
+                    <span>근거 일치</span>
+                  </div>
+                  <p>야근 식대 및 출장 교통비는 법인카드 영수증 첨부 시 월말 정산에 자동 반영됩니다.</p>
+                </div>
+              </div>
             </div>
           </article>
 
           <article class="ed-bento-card">
-            <span class="ed-bento-num">02 / CODE · TERMINAL</span>
+            <span class="ed-bento-num">02 / AI CLI · TERMINAL</span>
             <h3>Claude Code · Codex 멀티 터미널</h3>
-            <p>프로젝트마다 새 창을 띄울 필요 없이 PowerShell·Claude Code·Codex·Antigravity를 탭과 화면 분할로 그대로 실행합니다.</p>
-            <div class="ed-bento-thumb" data-lightbox-src="./assets/screens/cli-terminal.webp" data-lightbox-caption="내장 AI CLI 멀티 터미널 및 화면 분할">
-              <img src="./assets/screens/cli-terminal.webp" alt="내장 멀티 터미널 화면" loading="lazy" />
+            <p>프로젝트마다 새 창을 띄울 필요 없이 PowerShell·Claude Code·Codex·Antigravity를 탭과 분할로 그대로 실행합니다.</p>
+            <div class="ed-viz-term" aria-label="AI CLI 멀티 터미널 화면 예시">
+              <div class="ed-viz-term-tabs">
+                <span class="ed-viz-term-tab active">Claude Code</span>
+                <span class="ed-viz-term-tab">Codex</span>
+                <span class="ed-viz-term-tab">PowerShell</span>
+                <span class="ed-viz-term-tab waiting">● 입력 대기</span>
+              </div>
+              <div class="ed-viz-term-code">
+                <div><span class="t-dim">~/puzzli (main)</span> <span class="t-acc">$ claude</span></div>
+                <div><span class="t-ok">✓</span> 3개 변경 파일 분석 완료 · 회귀 테스트 통과</div>
+                <div><span class="t-dim">?</span> 다음 단계로 PR 체크리스트를 생성할까요? <span class="ed-typing-cursor"></span></div>
+              </div>
             </div>
           </article>
 
           <article class="ed-bento-card">
-            <span class="ed-bento-num">03 / CODE · BRIEFING</span>
-            <h3>며칠 전 작업도 이어가는 브리핑 보드</h3>
-            <p>폴더별 변경 감지와 3줄 요약, 직접 기록 메모로 멈췄던 지점을 바로 파악하고 다른 AI에 넘길 작업 지시서를 복사합니다.</p>
-            <div class="ed-bento-thumb" data-lightbox-src="./assets/screens/briefing-board.webp" data-lightbox-caption="폴더별 3줄 브리핑 및 직접 기록 메모">
-              <img src="./assets/screens/briefing-board.webp" alt="브리핑 보드 화면" loading="lazy" />
+            <span class="ed-bento-num">03 / AI BRIEFING · HANDOFF</span>
+            <h3>며칠 전 작업도 이어가는 3줄 브리핑</h3>
+            <p>폴더별 변경 감지와 AI 3줄 요약으로 멈췄던 지점을 바로 파악하고, 다른 AI에 넘길 작업 지시서를 복사합니다.</p>
+            <div class="ed-viz-box" aria-label="AI 3줄 브리핑 요약 예시">
+              <div class="ed-viz-bar">
+                <span>AI BRIEFING · 변경 감지됨</span>
+                <span class="ed-viz-tag">3줄 요약</span>
+              </div>
+              <div class="ed-viz-body">
+                <ul class="ed-brief-list">
+                  <li><strong>지금 어디까지</strong><span>로그인 오류 처리 및 변경 파일 3건 정리 완료</span></li>
+                  <li><strong>남은 상태</strong><span>미커밋 3건 · 토큰 만료 안내 문구 검수 대기</span></li>
+                  <li><strong>다음 한 가지</strong><span>안내 문구 확인 후 로컬 회귀 테스트 실행</span></li>
+                </ul>
+                <div class="ed-brief-foot">
+                  <span>Git + 직접 기록 메모 통합</span>
+                  <span class="ed-brief-btn">작업 지시서 복사</span>
+                </div>
+              </div>
             </div>
           </article>
 
           <article class="ed-bento-card">
-            <span class="ed-bento-num">04 / LOCAL ENGINE</span>
+            <span class="ed-bento-num">04 / LOCAL LLM ENGINE</span>
             <h3>PC 사양에 맞춘 로컬 AI 자동 연결</h3>
-            <p>RAM과 VRAM을 감지해 내 PC에 맞는 Gemma 4 모델을 원클릭으로 연결하고, 평소엔 빠르게 답하되 필요할 때만 깊게 생각합니다.</p>
+            <p>RAM과 VRAM을 감지해 내 PC에 맞는 Gemma 4 모델을 원클릭으로 연결하고, 필요할 때만 깊게 생각합니다.</p>
             <ul class="ed-bento-facts">
               <li><span>RAM 12~16GB</span><span>Gemma 4 e2b / e4b</span></li>
               <li><span>VRAM 8~24GB+</span><span>Gemma 4 e4b / 12b / 26b</span></li>
+              <li><span>추론 제어</span><span>짧게 답하기 · ✨ 깊게 생각하기</span></li>
               <li><span>AI 미설치 PC</span><span>폴더 · 브리핑 · CLI 즉시 시작</span></li>
-              <li><span>스킬 · 규칙 점검</span><span>전역·프로젝트 규칙 충돌 진단</span></li>
             </ul>
           </article>
         </div>

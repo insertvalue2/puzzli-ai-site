@@ -2226,6 +2226,537 @@ html:not([data-theme="dark"]) .icon-sun { display: none; }
   .ed-cta-left { flex-direction: column; align-items: flex-start; gap: 14px; }
 }
 
+/* ============================================================================
+   INTERACTIVE LIVE AI CHAT STAGE (Over Real Cropped chat-home.webp)
+   ============================================================================ */
+.ed-ai-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  display: inline-block;
+  animation: edPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes edPulse {
+  0%, 100% { box-shadow: 0 0 0 3px var(--accent-soft); opacity: 1; }
+  50% { box-shadow: 0 0 0 7px rgba(200, 93, 56, 0.03); opacity: 0.75; }
+}
+
+.ed-live-stage {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fffefc;
+}
+
+.ed-live-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Overlays the exact right-hand chat canvas of chat-home.webp (x: 19.2%~100%, y: 9.2%~100%) */
+.ed-live-overlay {
+  position: absolute;
+  left: 19.15%;
+  top: 8.8%;
+  right: 0;
+  bottom: 0;
+  background: #fffefc;
+  color: #1b1715;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 36px 18px;
+  font-family: var(--font-sans);
+}
+
+.ed-live-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 6px 4px;
+}
+
+.ed-live-scroll.has-messages {
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.ed-live-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin: auto 0;
+}
+
+.ed-live-empty img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.ed-live-badge {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: #f6ebe5;
+  color: #a94725;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.ed-live-empty h3 {
+  margin: 2px 0 0;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #1b1715;
+}
+
+.ed-live-empty p {
+  margin: 0;
+  font-size: 13px;
+  color: #766c65;
+  line-height: 1.5;
+}
+
+.ed-live-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.ed-live-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #e4dad0;
+  background: #faf7f2;
+  color: #3d3530;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.ed-live-chip:hover {
+  border-color: #c85d38;
+  background: #fff4ee;
+  color: #a94725;
+}
+
+/* Conversation Bubbles inside Live Stage */
+.ed-msg-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 86%;
+}
+
+.ed-msg-row.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.ed-msg-row.ai {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.ed-msg-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: keep-all;
+}
+
+.ed-msg-row.user .ed-msg-bubble {
+  background: #f3ece4;
+  color: #1b1715;
+  border-bottom-right-radius: 4px;
+}
+
+.ed-msg-row.ai .ed-msg-bubble {
+  background: #ffffff;
+  border: 1px solid #e7dfd6;
+  color: #1b1715;
+  border-bottom-left-radius: 4px;
+}
+
+.ed-msg-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #8c7f76;
+}
+
+.ed-msg-meta .ed-think-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c85d38;
+  animation: edPulse 1.2s infinite;
+}
+
+.ed-msg-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.ed-msg-source-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #f6f2ec;
+  border: 1px solid #e4dad0;
+  color: #6b5f57;
+}
+
+.ed-typing-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 13px;
+  margin-left: 2px;
+  vertical-align: -2px;
+  background: #c85d38;
+  animation: edBlink 0.75s steps(1) infinite;
+}
+
+@keyframes edBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Real App-Style Bottom Composer */
+.ed-live-composer {
+  width: 100%;
+  max-width: 680px;
+  margin: 10px auto 0;
+  border: 1px solid #dcd3c8;
+  border-radius: 14px;
+  background: #ffffff;
+  padding: 10px 12px 9px;
+  box-shadow: 0 2px 10px rgba(27, 23, 21, 0.04);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ed-live-composer:focus-within {
+  border-color: #c85d38;
+  box-shadow: 0 0 0 3px rgba(200, 93, 56, 0.12);
+}
+
+.ed-live-input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1b1715;
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 2px 4px 8px;
+}
+
+.ed-live-input::placeholder {
+  color: #9b9088;
+}
+
+.ed-live-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ed-live-tools-left,
+.ed-live-tools-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ed-live-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid #e6ddd3;
+  background: #faf7f2;
+  color: #5c524b;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ed-live-tool.active {
+  border-color: #c85d38;
+  background: #fff2eb;
+  color: #a94725;
+  font-weight: 600;
+}
+
+.ed-live-model {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid #e6ddd3;
+  background: #ffffff;
+  color: #3d3530;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ed-live-model::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2c8a5b;
+}
+
+.ed-live-send {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background: #c85d38;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.ed-live-send:hover {
+  background: #b24e2b;
+  transform: translateY(-1px);
+}
+
+.ed-live-reset {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #e6ddd3;
+  background: transparent;
+  color: #766c65;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ed-live-reset:hover {
+  color: #1b1715;
+  border-color: #c85d38;
+}
+
+/* ============================================================================
+   CRISP AI VISUAL MODULES FOR 2x2 BENTO (Replaces Blurry Tiny Screenshots)
+   ============================================================================ */
+.ed-viz-box {
+  margin-top: auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--bg);
+  overflow: hidden;
+  font-size: 12.5px;
+}
+
+.ed-viz-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.ed-viz-tag {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ed-viz-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 01: RAG Citation Pipeline Visual */
+.ed-rag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ed-rag-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+}
+
+.ed-rag-hit {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ed-rag-hit-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.ed-rag-hit p {
+  margin: 0;
+  font-size: 12.5px !important;
+  line-height: 1.5 !important;
+  color: var(--ink) !important;
+}
+
+/* 02: Dark AI CLI Terminal Visual (OpenCode-grade clarity) */
+.ed-viz-term {
+  margin-top: auto;
+  border: 1px solid #2c2623;
+  border-radius: 8px;
+  background: #141110;
+  color: #ebe4dc;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ed-viz-term-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgba(255, 248, 242, 0.09);
+  background: #1b1614;
+  font-size: 11px;
+}
+
+.ed-viz-term-tab {
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #938880;
+}
+
+.ed-viz-term-tab.active {
+  background: #2a2320;
+  color: #f6f2ec;
+}
+
+.ed-viz-term-tab.waiting {
+  margin-left: auto;
+  color: #e58360;
+}
+
+.ed-viz-term-code {
+  padding: 13px 14px;
+  line-height: 1.65;
+}
+
+.ed-viz-term-code .t-dim { color: #8c8179; }
+.ed-viz-term-code .t-acc { color: #e58360; }
+.ed-viz-term-code .t-ok  { color: #6fcf97; }
+
+/* 03: AI 3-Line Briefing Card Visual */
+.ed-brief-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ed-brief-list li {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.ed-brief-list strong {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+  padding-top: 2px;
+}
+
+.ed-brief-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.ed-brief-btn {
+  padding: 3px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .ed-live-bg { display: none; }
+  .ed-live-overlay {
+    position: static;
+    min-height: 430px;
+    padding: 18px 16px 14px;
+  }
+  .ed-live-toolbar { flex-wrap: wrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

@@ -123,6 +123,7 @@
     document.querySelectorAll("[data-screen-showcase]").forEach((box) => {
       const tabs = Array.from(box.querySelectorAll("[data-screen-tab]"));
       const panels = Array.from(box.querySelectorAll("[data-screen-panel]"));
+      const hint = box.querySelector(".ed-viewer-hint");
       tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-screen-tab");
@@ -134,9 +135,16 @@
           panels.forEach((p) => {
             p.classList.toggle("active", p.getAttribute("data-screen-panel") === target);
           });
+          if (hint) {
+            hint.textContent = target === "chat" ? "입력창에 직접 질문해 보세요" : "화면 클릭 시 원본 확대";
+          }
         });
       });
     });
+
+    /* 10-B. Interactive Live Local AI Chat Demo */
+    const liveChat = document.getElementById("puzzli-live-chat");
+    if (liveChat) initLiveChatDemo(liveChat);
 
     /* 11. Click-to-Zoom Screenshot Lightbox */
     const zoomables = Array.from(document.querySelectorAll("[data-lightbox-src]"));
@@ -638,5 +646,207 @@
     requestAnimationFrame(() => moveThumb(tabs[0]));
     window.addEventListener("resize", () => moveThumb(tabs.find((t) => t.classList.contains("active"))));
     runChoreography(currentTab);
+  }
+
+  /* ==========================================================================
+     INTERACTIVE LIVE LOCAL AI CHAT DEMO (Hero Tab 1 over chat-home.webp)
+     ========================================================================== */
+  function initLiveChatDemo(root) {
+    const scrollEl = root.querySelector("[data-live-scroll]");
+    const emptyEl = root.querySelector("[data-live-empty]");
+    const form = root.querySelector("[data-live-form]");
+    const input = root.querySelector("[data-live-input]");
+    const ragBtn = root.querySelector("[data-live-rag]");
+    const thinkBtn = root.querySelector("[data-live-think]");
+    const resetBtn = root.querySelector("[data-live-reset]");
+    if (!scrollEl || !form || !input) return;
+
+    let ragOn = true;
+    let thinkOn = false;
+    let busy = false;
+    let activeTimers = [];
+
+    function clearTimers() {
+      activeTimers.forEach((id) => clearTimeout(id));
+      activeTimers = [];
+    }
+
+    function pickReply(q) {
+      const s = q.toLowerCase();
+      if (/경비|규정|정산|식대|문서|pdf|hwpx|docx|xlsx|pptx|요약/.test(s)) {
+        return {
+          status: ragOn ? "사내 문서 BM25 + 자모 보정 검색 중…" : "gemma4:e4b 로컬 추론 중…",
+          text:
+            "내 PC에 연결된 사내 문서에서 관련 조항을 찾았습니다.\n\n" +
+            "• 야근 식대·출장 교통비는 법인카드 영수증 첨부 시 월말 정산에 반영됩니다.\n" +
+            "• 모든 HWPX·PDF·DOCX·XLSX·PPTX 파싱은 내 PC 내부에서만 처리되며 외부로 전송되지 않습니다.",
+          sources: ragOn ? ["출처 1 · 복지_경비규정.xlsx", "출처 2 · 퍼즐릭스_사내규정.docx"] : []
+        };
+      }
+      if (/브리핑|어제|작업|복귀|폴더|프로젝트|이어/.test(s)) {
+        return {
+          status: "프로젝트 변경 지문 확인 · 3줄 브리핑 생성 중…",
+          text:
+            "최근 작업 폴더의 Git 상태와 직접 기록 메모를 바탕으로 정리했습니다.\n\n" +
+            "1. 지금 어디까지: 로그인 오류 처리 및 변경 파일 3건 정리 완료\n" +
+            "2. 남은 상태: 미커밋 3건 · 토큰 만료 안내 문구 검수 대기\n" +
+            "3. 다음 한 가지: 안내 문구 확인 후 로컬 회귀 테스트 실행",
+          sources: ["Git status · main", "브리핑 보드 · 작업 지시서 복사 가능"]
+        };
+      }
+      if (/claude|codex|클로드|코덱스|터미널|cli|powershell|실행/.test(s)) {
+        return {
+          status: "Code 탭 내장 터미널 구성 확인 중…",
+          text:
+            "Code 탭에서 프로젝트별 탭이나 화면 분할로 평소 쓰던 CLI를 그대로 실행할 수 있습니다.\n\n" +
+            "• 지원 프리셋: PowerShell · Claude Code · Codex · Antigravity\n" +
+            "• 입력 대기('내 차례') 알림이 뜨면 해당 터미널로 바로 이동해 작업을 이어갑니다.",
+          sources: ["Code 탭 · 멀티 CLI 터미널", "AI 미설치 상태에서도 즉시 사용"]
+        };
+      }
+      if (/보안|유출|오프라인|로컬|gemma|사양|ram|gpu/.test(s)) {
+        return {
+          status: "로컬 실행 경계 및 하드웨어 프로파일 확인 중…",
+          text:
+            "Puzzli AI는 개발사 중계 서버가 없는 로컬-퍼스트 구조입니다.\n\n" +
+            "• RAM 12GB 이상 PC에서는 Ollama · Gemma 4 모델을 원클릭으로 자동 추천·연결합니다.\n" +
+            "• .env·비밀키 파일은 자동 제외되며, 승인 없이 원본 문서나 코드를 수정하지 않습니다.",
+          sources: ["Rust + Tauri 2 네이티브", "외부 중계 0 Bytes"]
+        };
+      }
+      return {
+        status: thinkOn ? "✨ 깊게 생각하기 · gemma4:e4b 추론 중…" : "gemma4:e4b 로컬 추론 중…",
+        text:
+          "질문하신 \"" + q + "\"에 대해 내 PC 로컬 AI(Gemma 4)가 바로 응답합니다.\n\n" +
+          "실제 Windows 앱에서는 이 채팅창에서 사내·개인 오피스 문서 검색, 스크린샷 이미지 분석, 그리고 Code 탭의 브리핑 보드·Claude Code·Codex 터미널까지 한 흐름으로 이어서 작업할 수 있습니다.",
+        sources: ragOn ? ["내 PC 로컬 AI · gemma4:e4b", "외부 전송 0%"] : ["내 PC 로컬 AI · gemma4:e4b"]
+      };
+    }
+
+    function sendPrompt(rawText) {
+      const q = (rawText || "").trim();
+      if (!q || busy) return;
+      busy = true;
+      input.value = "";
+
+      if (emptyEl) emptyEl.style.display = "none";
+      scrollEl.classList.add("has-messages");
+      if (resetBtn) resetBtn.style.display = "inline-flex";
+
+      // User message bubble
+      const userRow = document.createElement("div");
+      userRow.className = "ed-msg-row user";
+      const userBubble = document.createElement("div");
+      userBubble.className = "ed-msg-bubble";
+      userBubble.textContent = q;
+      userRow.appendChild(userBubble);
+      scrollEl.appendChild(userRow);
+
+      // AI message container
+      const plan = pickReply(q);
+      const aiRow = document.createElement("div");
+      aiRow.className = "ed-msg-row ai";
+
+      const meta = document.createElement("div");
+      meta.className = "ed-msg-meta";
+      meta.innerHTML = '<span class="ed-think-dot" aria-hidden="true"></span><span></span>';
+      const metaText = meta.querySelector("span:last-child");
+      metaText.textContent = thinkOn ? "✨ 깊게 생각하기 · " + plan.status : plan.status;
+
+      const aiBubble = document.createElement("div");
+      aiBubble.className = "ed-msg-bubble";
+      aiBubble.style.display = "none";
+
+      aiRow.appendChild(meta);
+      aiRow.appendChild(aiBubble);
+      scrollEl.appendChild(aiRow);
+      scrollEl.scrollTop = scrollEl.scrollHeight;
+
+      const thinkDelay = REDUCED ? 80 : (thinkOn ? 720 : 460);
+      activeTimers.push(setTimeout(() => {
+        aiBubble.style.display = "block";
+        const chars = Array.from(plan.text);
+        let idx = 0;
+
+        function step() {
+          if (REDUCED) {
+            aiBubble.textContent = plan.text;
+            finish();
+            return;
+          }
+          idx = Math.min(chars.length, idx + 3);
+          aiBubble.innerHTML = "";
+          aiBubble.appendChild(document.createTextNode(chars.slice(0, idx).join("")));
+          if (idx < chars.length) {
+            const cur = document.createElement("span");
+            cur.className = "ed-typing-cursor";
+            aiBubble.appendChild(cur);
+            scrollEl.scrollTop = scrollEl.scrollHeight;
+            activeTimers.push(setTimeout(step, 20));
+          } else {
+            finish();
+          }
+        }
+
+        function finish() {
+          meta.innerHTML = '<span>✓ gemma4:e4b · 내 PC 로컬 응답 완료</span>';
+          if (plan.sources && plan.sources.length) {
+            const srcWrap = document.createElement("div");
+            srcWrap.className = "ed-msg-sources";
+            plan.sources.forEach((s) => {
+              const tag = document.createElement("span");
+              tag.className = "ed-msg-source-tag";
+              tag.textContent = s;
+              srcWrap.appendChild(tag);
+            });
+            aiRow.appendChild(srcWrap);
+          }
+          scrollEl.scrollTop = scrollEl.scrollHeight;
+          busy = false;
+        }
+
+        step();
+      }, thinkDelay));
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendPrompt(input.value);
+    });
+
+    root.querySelectorAll("[data-live-prompt]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        sendPrompt(chip.getAttribute("data-live-prompt") || chip.textContent);
+      });
+    });
+
+    if (ragBtn) {
+      ragBtn.addEventListener("click", () => {
+        ragOn = !ragOn;
+        ragBtn.classList.toggle("active", ragOn);
+        ragBtn.setAttribute("aria-pressed", String(ragOn));
+        ragBtn.textContent = ragOn ? "사내문서 ON" : "사내문서 OFF";
+      });
+    }
+
+    if (thinkBtn) {
+      thinkBtn.addEventListener("click", () => {
+        thinkOn = !thinkOn;
+        thinkBtn.classList.toggle("active", thinkOn);
+        thinkBtn.setAttribute("aria-pressed", String(thinkOn));
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        clearTimers();
+        busy = false;
+        Array.from(scrollEl.querySelectorAll(".ed-msg-row")).forEach((n) => n.remove());
+        scrollEl.classList.remove("has-messages");
+        if (emptyEl) emptyEl.style.display = "flex";
+        resetBtn.style.display = "none";
+        input.focus();
+      });
+    }
   }
 })();
