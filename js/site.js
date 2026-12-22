@@ -673,6 +673,18 @@
 
     function pickReply(q) {
       const s = q.toLowerCase();
+      if (/리만|제타|zeta|riemann|소수\s*분포/.test(s)) {
+        return {
+          status: thinkOn ? "✨ 깊게 생각하기 · 해석적 수론 개념 정리 중…" : "gemma4:e4b 로컬 추론 중…",
+          text:
+            "리만 제타 함수(Riemann Zeta Function)는 복소수 s에 대해 다음과 같이 정의되는 함수입니다.\n\n" +
+            "  ζ(s) = 1 + 1/2ˢ + 1/3ˢ + 1/4ˢ + … = Σ (1 / nˢ)   (Re(s) > 1)\n\n" +
+            "• 소수와의 연결 (오일러 곱): ζ(s)는 모든 소수 p에 대한 곱 ∏ (1 - p⁻ˢ)⁻¹로 표현되어 소수 분포의 비밀을 담고 있습니다.\n" +
+            "• 해석적 연속: Re(s) ≤ 1 영역까지 복소평면 전체(s ≠ 1)로 확장할 수 있으며, ζ(2) = π²/6처럼 유명한 값을 가집니다.\n" +
+            "• 리만 가설: ζ(s) = 0이 되는 비자명 영점의 실수부가 모두 Re(s) = 1/2 직선 위에 있다는 현대 수학 최대의 미해결 난제입니다.",
+          sources: ["gemma4:e4b · 로컬 지식 추론", "외부 전송 0%"]
+        };
+      }
       if (/경비|규정|정산|식대|문서|pdf|hwpx|docx|xlsx|pptx|요약/.test(s)) {
         return {
           status: ragOn ? "사내 문서 BM25 + 자모 보정 검색 중…" : "gemma4:e4b 로컬 추론 중…",
@@ -848,5 +860,36 @@
         input.focus();
       });
     }
+
+    /* One-shot auto-typing intro demo: "리만 제타함수에 대해 알려줘" */
+    let autoCanceled = false;
+    const cancelAuto = () => { autoCanceled = true; };
+    input.addEventListener("focus", cancelAuto, { once: true });
+    input.addEventListener("keydown", cancelAuto, { once: true });
+    root.querySelectorAll("[data-live-prompt]").forEach((c) => c.addEventListener("click", cancelAuto, { once: true }));
+
+    const introPrompt = "리만 제타함수에 대해 알려줘";
+    activeTimers.push(setTimeout(() => {
+      if (autoCanceled || busy || input.value.trim()) return;
+      if (REDUCED) {
+        sendPrompt(introPrompt);
+        return;
+      }
+      const chars = Array.from(introPrompt);
+      let i = 0;
+      function typeChar() {
+        if (autoCanceled) return;
+        i += 1;
+        input.value = chars.slice(0, i).join("");
+        if (i < chars.length) {
+          activeTimers.push(setTimeout(typeChar, 55));
+        } else {
+          activeTimers.push(setTimeout(() => {
+            if (!autoCanceled) sendPrompt(introPrompt);
+          }, 320));
+        }
+      }
+      typeChar();
+    }, 650));
   }
 })();
