@@ -119,24 +119,58 @@
       });
     });
 
-    /* 10. Real App Screenshot Showcase Switcher */
+    /* 10. Real App Screenshot Showcase Switcher (Zero-Flicker Preload & Decode) */
     document.querySelectorAll("[data-screen-showcase]").forEach((box) => {
       const tabs = Array.from(box.querySelectorAll("[data-screen-tab]"));
       const panels = Array.from(box.querySelectorAll("[data-screen-panel]"));
       const hint = box.querySelector(".ed-viewer-hint");
+      const hasLiveChat = Boolean(box.querySelector("#puzzli-live-chat"));
+
+      // Eagerly decode every tab screenshot in background so first click renders in 0ms
+      const decodePromises = new Map();
+      panels.forEach((p) => {
+        const isActive = p.classList.contains("active");
+        p.setAttribute("aria-hidden", String(!isActive));
+        const img = p.querySelector("img");
+        if (img) {
+          img.removeAttribute("loading");
+          if (typeof img.decode === "function") {
+            decodePromises.set(p, img.decode().catch(() => {}));
+          }
+        }
+      });
+
+      let switchSeq = 0;
       tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
           const target = btn.getAttribute("data-screen-tab");
+          const targetPanel = panels.find((p) => p.getAttribute("data-screen-panel") === target);
+          const seq = ++switchSeq;
+
           tabs.forEach((b) => {
             const active = b === btn;
             b.classList.toggle("active", active);
             b.setAttribute("aria-selected", String(active));
           });
-          panels.forEach((p) => {
-            p.classList.toggle("active", p.getAttribute("data-screen-panel") === target);
-          });
-          if (hint) {
-            hint.textContent = target === "chat" ? "입력창에 직접 질문해 보세요" : "화면 클릭 시 원본 확대";
+
+          const commitSwitch = () => {
+            if (seq !== switchSeq) return;
+            panels.forEach((p) => {
+              const active = p === targetPanel;
+              p.classList.toggle("active", active);
+              p.setAttribute("aria-hidden", String(!active));
+            });
+            if (hint && hasLiveChat) {
+              hint.textContent = target === "chat" ? "입력창에 직접 질문해 보세요" : "화면 클릭 시 원본 확대";
+            }
+          };
+
+          const targetImg = targetPanel && targetPanel.querySelector("img");
+          if (targetImg && !targetImg.complete && typeof targetImg.decode === "function") {
+            const pending = decodePromises.get(targetPanel) || targetImg.decode().catch(() => {});
+            Promise.race([pending, new Promise((r) => setTimeout(r, 350))]).then(commitSwitch);
+          } else {
+            commitSwitch();
           }
         });
       });

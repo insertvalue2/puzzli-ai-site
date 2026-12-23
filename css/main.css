@@ -1848,14 +1848,23 @@ html[data-theme="dark"] .ed-inline-sticker {
 
 .ed-viewer-stage {
   padding: 16px;
+  display: grid;
 }
 
 .ed-screen-panel {
-  display: none;
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.14s ease;
 }
 
 .ed-screen-panel.active {
-  display: block;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .ed-screen-frame {
@@ -1864,12 +1873,15 @@ html[data-theme="dark"] .ed-inline-sticker {
   border-radius: 6px;
   overflow: hidden;
   background: var(--surface);
+  aspect-ratio: 1280 / 851;
   cursor: zoom-in;
 }
 
 .ed-screen-frame img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
   display: block;
 }
 
@@ -3693,6 +3705,14 @@ html[data-theme="dark"] .ed-inline-sticker {
 }
 
 @media (max-width: 900px) {
+  .ed-viewer-stage { display: block; }
+  .ed-screen-panel {
+    display: none;
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .ed-screen-panel.active { display: block; }
   .ed-live-bg { display: none; }
   .ed-live-overlay {
     position: static;
